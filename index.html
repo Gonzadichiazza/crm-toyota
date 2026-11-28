@@ -109,22 +109,26 @@
 
         <!-- Tabs de Navegación Superior -->
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 bg-white">
-            <div class="flex space-x-5 sm:space-x-7 pt-2 overflow-x-auto no-scrollbar text-sm">
+            <div class="flex space-x-5 sm:space-x-6 pt-2 overflow-x-auto no-scrollbar text-sm">
                 <button id="tab-btn-botonera" class="tab-active pb-2.5 px-1 transition-colors whitespace-nowrap" onclick="switchTab('botonera')">Panel Principal</button>
-                <button id="tab-btn-contactos" class="tab-inactive pb-2.5 px-1 transition-colors whitespace-nowrap" onclick="switchTab('contactos')">Base de Datos / Contactos</button>
+                <button id="tab-btn-nocompra" class="tab-inactive pb-2.5 px-1 transition-colors whitespace-nowrap flex items-center gap-1.5" onclick="switchTab('nocompra')">
+                    <span>🔄 Recupero No Compra</span>
+                    <span id="nav-nocompra-badge" class="px-1.5 py-0.2 text-[10px] font-bold bg-amber-100 text-amber-900 rounded-full tabular-nums">0</span>
+                </button>
+                <button id="tab-btn-contactos" class="tab-inactive pb-2.5 px-1 transition-colors whitespace-nowrap" onclick="switchTab('contactos')">Bases Activas (6 Canales)</button>
                 <button id="tab-btn-clientes" class="tab-inactive pb-2.5 px-1 transition-colors whitespace-nowrap flex items-center gap-1.5" onclick="switchTab('clientes')">
                     <span>Clientes</span>
                     <span id="nav-clientes-badge" class="px-1.5 py-0.2 text-[10px] font-bold bg-red-100 text-[#EB0A1E] rounded-full tabular-nums">0</span>
                 </button>
                 <button id="tab-btn-comparativa" class="tab-inactive pb-2.5 px-1 transition-colors whitespace-nowrap flex items-center gap-1" onclick="switchTab('comparativa')">
-                    <span>⚖️ Comparativa de Planes</span>
+                    <span>⚖️ Comparativa</span>
                 </button>
                 <button id="tab-btn-objetivos" class="tab-inactive pb-2.5 px-1 transition-colors whitespace-nowrap" onclick="switchTab('objetivos')">Objetivos</button>
                 <button id="tab-btn-planes" class="tab-inactive pb-2.5 px-1 transition-colors whitespace-nowrap flex items-center gap-1" onclick="switchTab('planes')">
                     <span>🚗 Vehículos</span>
                 </button>
                 <button id="tab-btn-financiaciones" class="tab-inactive pb-2.5 px-1 transition-colors whitespace-nowrap flex items-center gap-1" onclick="switchTab('financiaciones')">
-                    <span>🏦 Financiaciones & Bancos</span>
+                    <span>🏦 Financiaciones</span>
                 </button>
             </div>
         </div>
@@ -216,11 +220,11 @@
             <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
                 <span class="font-bold text-slate-900">Motor Multi-IA Sofi 3.0 (0-Tokens + Gemini + Groq 14.400/día):</span>
-                <span class="text-slate-600" id="wa-tracker-summary">0 mensajes en espera • 1 único toque cordial IA a las 24h (08:00–21:00h; Redes/IG 24/7).</span>
+                <span class="text-slate-600" id="wa-tracker-summary">Piloto Automático Lun–Vie (40/día en 4 tandas) + Captura automática Meta Ads.</span>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="switchTab('nocompra')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-zinc-950 hover:bg-amber-600 font-extrabold transition-colors">🔄 Recupero No Compra</button>
                 <button onclick="openWaAiAssistantModal()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 font-bold transition-colors">🤖 Piloto Sofi 3.0</button>
-                <button onclick="openMassCampaignModal()" class="px-2.5 py-1 rounded-lg bg-amber-500 text-zinc-950 hover:bg-amber-600 font-bold transition-colors">📢 Masivos Anti-Ban</button>
                 <button onclick="focusExistingWhatsAppTab()" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 hover:bg-slate-200 font-semibold transition-colors">🟢 Pestaña WA Web</button>
                 <button onclick="checkWhatsApp48hTimeouts(true)" class="px-2.5 py-1 rounded-lg bg-red-50 text-[#EB0A1E] hover:bg-red-100 border border-red-200 font-semibold transition-colors">Verificar 24h/48h</button>
             </div>
@@ -237,11 +241,11 @@
                         Gestión Comercial & Asesoramiento IA <span class="text-[#EB0A1E]">Toyota Plan</span>
                     </h1>
                     <p class="text-xs sm:text-sm text-zinc-300 mt-2 leading-relaxed">
-                        Sofía 3.0 razona cada conversación combinando su Cerebro 0-Tokens + Google Gemini + respaldo gratuito Groq (14.400 mensajes diarios sin costo) con los valores, versiones, fichas técnicas y cuotas cargadas en tu CRM.
+                        Sofía 3.0 atiende WhatsApp 24/7, clasifica automáticamente la base <b>No Compra</b> con envíos aleatorios Lun–Vie (10:00, 12:00, 15:00 y 19:00 hs), captura leads entrantes de <b>Meta Ads / Instagram</b> y genera una ficha ejecutiva de cada charla.
                     </p>
                     <div class="flex flex-wrap gap-2.5 mt-4">
-                        <button onclick="switchTab('contactos')" class="px-4 py-2.5 rounded-xl bg-[#EB0A1E] hover:bg-[#C80818] text-white text-xs sm:text-sm font-bold shadow-md transition-all">📋 Ir a Prospección (7 Canales)</button>
-                        <button onclick="openMassCampaignModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-zinc-950 text-xs sm:text-sm font-extrabold shadow-md transition-all">📢 Envío Masivo IA</button>
+                        <button onclick="switchTab('nocompra')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-zinc-950 text-xs sm:text-sm font-extrabold shadow-md transition-all">🔄 Recupero No Compra (40/día)</button>
+                        <button onclick="switchTab('contactos')" class="px-4 py-2.5 rounded-xl bg-[#EB0A1E] hover:bg-[#C80818] text-white text-xs sm:text-sm font-bold shadow-md transition-all">📋 Bases Activas (6 Canales)</button>
                         <button onclick="openAgendaWindow()" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-bold shadow-md transition-all">📅 Ventana Calendario (<span id="hero-agenda-count" class="tabular-nums">0</span>)</button>
                         <button onclick="switchTab('planes')" class="px-4 py-2.5 rounded-xl bg-white text-zinc-900 hover:bg-zinc-100 text-xs sm:text-sm font-bold shadow-md transition-all">🚗 Catálogo Vehículos & Planes</button>
                     </div>
@@ -272,7 +276,7 @@
                     <div class="flex items-center justify-between mb-4">
                         <div>
                             <h2 class="text-base font-bold text-slate-900">Pendientes de Gestión por Canal (7 Bases)</h2>
-                            <p class="text-xs text-slate-500">Haz clic en cualquier canal para abrir su lista de envío</p>
+                            <p class="text-xs text-slate-500">Haz clic en cualquier canal para abrir su lista</p>
                         </div>
                     </div>
                     <div id="source-metrics-grid" class="space-y-3"></div>
@@ -305,31 +309,130 @@
     </main>
 
     <!-- ========================================================================= -->
-    <!-- TAB 2: BASE DE DATOS / CONTACTOS (7 CANALES + CLASIFICACIÓN NO COMPRA)    -->
+    <!-- TAB 1B: VENTANA EXCLUSIVA RECUPERO NO COMPRA (PILOTO LUN-VIE 40/DÍA)      -->
+    <!-- ========================================================================= -->
+    <main id="tab-nocompra" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6 hidden space-y-5">
+        <div class="bg-gradient-to-r from-[#0A0A0C] via-[#151519] to-amber-950 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-zinc-800 space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-zinc-950 text-[10px] font-extrabold uppercase">Exclusivo Base No Compra</span>
+                        <span id="nc-autopilot-status-badge" class="px-2.5 py-0.5 rounded-full bg-zinc-700 text-zinc-200 text-[10px] font-extrabold">PAUSADO (MODO PRUEBA)</span>
+                    </div>
+                    <h2 class="text-lg sm:text-2xl font-extrabold mt-1.5">🔄 Recupero Automático No Compra • Lunes a Viernes (40/día)</h2>
+                    <p class="text-xs text-zinc-300 mt-1">Toma <b>10 contactos al azar</b> de "Sin Contactar" a las <b>10:00, 12:00, 15:00 y 19:00 hs</b> (Lunes a Viernes), filtra nombres irreales (como empresas o "Soy Canalla") y clasifica cada respuesta en su bandeja.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <label class="inline-flex items-center gap-2 cursor-pointer px-4 py-2.5 rounded-2xl bg-white/10 border border-white/20 text-xs font-extrabold">
+                        <input type="checkbox" id="nc-autopilot-enabled" onchange="saveNoCompraAutopilotConfig()" class="accent-amber-500 w-4 h-4">
+                        <span>🤖 Activar Piloto Lun–Vie (40/día)</span>
+                    </label>
+                    <button onclick="runNoCompraManualBatch10()" class="px-3.5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow">⚡ Disparar 1 Tanda (10) Ahora</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-2 border-t border-white/10">
+                <div class="lg:col-span-8 space-y-1">
+                    <label class="block text-[10px] font-bold text-amber-300 uppercase">Mensaje Predeterminado No Compra (Filtro inteligente en {nombre}: si es empresa o apodo saluda solo con "Hola")</label>
+                    <textarea id="nc-autopilot-template" rows="2" onchange="saveNoCompraAutopilotConfig()" class="w-full p-2.5 text-xs bg-zinc-900 border border-zinc-700 text-white rounded-xl outline-none"></textarea>
+                </div>
+                <div class="lg:col-span-4 p-3 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between text-xs">
+                    <div class="flex justify-between">
+                        <span class="text-zinc-400">Enviados hoy (Nube):</span>
+                        <b id="nc-sent-today-badge" class="text-amber-400 tabular-nums">0 / 40</b>
+                    </div>
+                    <div class="flex justify-between mt-1">
+                        <span class="text-zinc-400">Horarios Cron (Lun–Vie):</span>
+                        <b class="text-white">10:00 · 12:00 · 15:00 · 19:00</b>
+                    </div>
+                    <div class="flex justify-between mt-1">
+                        <span class="text-zinc-400">Filtro Nombre Inteligente:</span>
+                        <b class="text-emerald-400">Activo (Anti-Apodos)</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5 BANDEJAS DE CLASIFICACIÓN AUTOMÁTICA -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <button onclick="setNoCompraBoxFilter('sin_contactar')" id="nc-box-btn-sin_contactar" class="p-3 rounded-2xl border-2 border-[#0A0A0C] bg-[#0A0A0C] text-white text-left transition-all">
+                <div class="text-[10px] font-bold uppercase opacity-80">1. Sin Contactar</div>
+                <div class="text-xl font-extrabold mt-0.5 tabular-nums" id="nc-count-sin_contactar">0</div>
+            </button>
+            <button onclick="setNoCompraBoxFilter('esperando')" id="nc-box-btn-esperando" class="p-3 rounded-2xl border border-teal-200 bg-teal-50/70 text-left transition-all">
+                <div class="text-[10px] font-bold text-teal-800 uppercase">2. Esperando (&lt;24h)</div>
+                <div class="text-xl font-extrabold text-teal-950 mt-0.5 tabular-nums" id="nc-count-esperando">0</div>
+            </button>
+            <button onclick="setNoCompraBoxFilter('no_contesto')" id="nc-box-btn-no_contesto" class="p-3 rounded-2xl border border-amber-300 bg-amber-50/70 text-left transition-all">
+                <div class="text-[10px] font-bold text-amber-800 uppercase">3. No Contestó (+24h)</div>
+                <div class="text-xl font-extrabold text-amber-950 mt-0.5 tabular-nums" id="nc-count-no_contesto">0</div>
+            </button>
+            <button onclick="setNoCompraBoxFilter('interesado_futuro')" id="nc-box-btn-interesado_futuro" class="p-3 rounded-2xl border border-emerald-300 bg-emerald-50/70 text-left transition-all">
+                <div class="text-[10px] font-bold text-emerald-800 uppercase">4. Interesa / A Futuro</div>
+                <div class="text-xl font-extrabold text-emerald-950 mt-0.5 tabular-nums" id="nc-count-interesado_futuro">0</div>
+            </button>
+            <button onclick="setNoCompraBoxFilter('no_interesa')" id="nc-box-btn-no_interesa" class="p-3 rounded-2xl border border-rose-300 bg-rose-50/70 text-left transition-all">
+                <div class="text-[10px] font-bold text-rose-800 uppercase">5. No le Interesa</div>
+                <div class="text-xl font-extrabold text-rose-950 mt-0.5 tabular-nums" id="nc-count-no_interesa">0</div>
+            </button>
+        </div>
+
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-4 border-b border-slate-200 bg-slate-50 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3">
+                <div class="flex items-center gap-2 flex-1">
+                    <input type="text" id="search-crm" oninput="renderNoCompraDedicatedTab()" placeholder="Buscar nombre, teléfono o motivo..." class="w-full lg:w-72 px-3.5 py-2 text-sm border border-slate-300 rounded-xl outline-none bg-white">
+                    <span id="nc-active-box-label" class="px-3 py-1 rounded-xl bg-slate-200 text-slate-800 text-xs font-extrabold">Bandeja: 1. Sin Contactar</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <label class="cursor-pointer bg-[#EB0A1E] text-white hover:bg-[#C80818] px-3.5 py-2 rounded-xl font-medium text-xs sm:text-sm">Cargar CSVs<input type="file" id="csv-upload" accept=".csv" multiple class="hidden"></label>
+                    <button onclick="normalizeAllStoredPhones()" class="bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-2 rounded-xl font-medium text-xs sm:text-sm">Formatear (+549)</button>
+                    <button onclick="openWaTemplatesModal('crm')" class="bg-slate-100 border border-slate-300 text-slate-700 px-3 py-2 rounded-xl font-medium text-xs sm:text-sm">💬 Editar Mensaje</button>
+                    <button onclick="exportSectionCSV('crm')" class="bg-slate-100 border border-slate-300 text-slate-700 px-3 py-2 rounded-xl font-medium text-xs sm:text-sm">Exportar CSV</button>
+                    <button onclick="requestDeleteAll()" class="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-xl font-medium text-xs sm:text-sm">Vaciar</button>
+                </div>
+            </div>
+            <div class="overflow-x-auto max-h-[560px] overflow-y-auto">
+                <table class="w-full text-left border-collapse min-w-[680px]">
+                    <thead class="sticky top-0 z-10">
+                        <tr class="bg-white border-b border-slate-200 text-xs font-semibold text-slate-600 shadow-2xs">
+                            <th class="p-3.5">Contacto & Saludo IA</th>
+                            <th class="p-3.5">Estado / Clasificación</th>
+                            <th class="p-3.5">Motivo / Conceptos IA</th>
+                            <th class="p-3.5">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="nocompra-dedicated-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                </table>
+            </div>
+            <div id="nocompra-dedicated-empty" class="hidden p-8 text-center text-slate-500 text-sm">Sin contactos en esta bandeja todavía.</div>
+        </section>
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 2: BASES ACTIVAS DE PROSPECCIÓN (6 CANALES)                           -->
     <!-- ========================================================================= -->
     <main id="tab-contactos" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6 hidden">
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
                 <div>
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Base de Datos de Prospección (7 Canales)</h2>
-                    <p class="text-xs text-slate-500">Al enviar un mensaje pasa a <b>espera</b>. Sofía 3.0 clasifica automáticamente <b>No Compra</b> en Sin Respuesta (+24h), Interesados, Contactar a Futuro y No Interesados por motivo.</p>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Bases Activas de Prospección (6 Canales)</h2>
+                    <p class="text-xs text-slate-500">Gestión Personal, Redes Sociales (incluye ingreso automático desde Meta Ads), Salesforce, Convencional, Cancelados y Rescindidos.</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="openMassCampaignModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-zinc-950 hover:bg-amber-600 transition-colors">
-                        <span>📢 Envío Masivo IA</span>
+                    <button onclick="switchTab('nocompra')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-zinc-950 hover:bg-amber-600 transition-colors">
+                        <span>🔄 Ir a Recupero No Compra</span>
                     </button>
                     <button onclick="switchTab('clientes')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-50 text-[#EB0A1E] border border-red-200 hover:bg-red-100 transition-colors self-start sm:self-auto">
-                        <span>Ver derivados en Clientes:</span>
+                        <span>Ver en Clientes:</span>
                         <span id="contactos-moved-count" class="px-2 py-0.5 rounded-full bg-[#EB0A1E] text-white font-bold tabular-nums">0</span>
                         <span>→</span>
                     </button>
                 </div>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
                 <button onclick="setContactosSubView('all')" id="subnav-all" class="p-2.5 rounded-xl border-2 border-[#EB0A1E] bg-red-50 text-left transition-all"><div class="text-[10px] font-bold text-[#EB0A1E] uppercase">Todos</div><div class="text-base font-bold text-slate-900 mt-0.5 tabular-nums" id="subcount-all">0</div></button>
-                <button onclick="setContactosSubView('crm')" id="subnav-crm" class="p-2.5 rounded-xl border border-slate-200 bg-white hover:border-slate-400 text-left transition-all"><div class="text-[10px] font-bold text-slate-600 uppercase">1. No Compra</div><div class="text-base font-bold text-slate-900 mt-0.5 tabular-nums" id="subcount-crm">0</div></button>
                 <button onclick="setContactosSubView('gestion')" id="subnav-gestion" class="p-2.5 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 text-left transition-all"><div class="text-[10px] font-bold text-indigo-600 uppercase">2. Gestión</div><div class="text-base font-bold text-slate-900 mt-0.5 tabular-nums" id="subcount-gestion">0</div></button>
-                <button onclick="setContactosSubView('redes')" id="subnav-redes" class="p-2.5 rounded-xl border border-slate-200 bg-white hover:border-pink-400 text-left transition-all"><div class="text-[10px] font-bold text-pink-600 uppercase">3. Redes</div><div class="text-base font-bold text-slate-900 mt-0.5 tabular-nums" id="subcount-redes">0</div></button>
+                <button onclick="setContactosSubView('redes')" id="subnav-redes" class="p-2.5 rounded-xl border border-slate-200 bg-white hover:border-pink-400 text-left transition-all"><div class="text-[10px] font-bold text-pink-600 uppercase">3. Redes / Meta</div><div class="text-base font-bold text-slate-900 mt-0.5 tabular-nums" id="subcount-redes">0</div></button>
                 <button onclick="setContactosSubView('salesforce')" id="subnav-salesforce" class="p-2.5 rounded-xl border border-slate-200 bg-white hover:border-sky-400 text-left transition-all"><div class="text-[10px] font-bold text-sky-600 uppercase">4. Salesforce</div><div class="text-base font-bold text-slate-900 mt-0.5 tabular-nums" id="subcount-salesforce">0</div></button>
                 <button onclick="setContactosSubView('convencional')" id="subnav-convencional" class="p-2.5 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 text-left transition-all"><div class="text-[10px] font-bold text-emerald-600 uppercase">5. Convenc.</div><div class="text-base font-bold text-slate-900 mt-0.5 tabular-nums" id="subcount-convencional">0</div></button>
                 <button onclick="setContactosSubView('cancelados')" id="subnav-cancelados" class="p-2.5 rounded-xl border border-slate-200 bg-white hover:border-amber-400 text-left transition-all"><div class="text-[10px] font-bold text-amber-700 uppercase">6. Cancelados</div><div class="text-base font-bold text-slate-900 mt-0.5 tabular-nums" id="subcount-cancelados">0</div></button>
@@ -338,29 +441,6 @@
         </div>
 
         <div class="space-y-8">
-            <section id="section-block-crm" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="px-4 sm:px-6 py-4 bg-[#0A0A0C] text-white flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-[#EB0A1E]"></span><h3 class="text-sm sm:text-base font-bold">1. Base de Datos — No Compra</h3></div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="openMassCampaignModal('crm')" class="bg-amber-500 hover:bg-amber-600 text-zinc-950 px-2.5 py-1 rounded-lg text-xs font-extrabold transition-colors">📢 Masivo IA</button>
-                        <button onclick="openWaTemplatesModal('crm')" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg text-xs font-medium transition-colors">💬 Mensaje WA</button>
-                    </div>
-                </div>
-                <div class="p-4 border-b border-slate-200 bg-slate-50 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3">
-                    <input type="text" id="search-crm" oninput="renderCrmTable()" placeholder="Buscar nombre o tel..." class="w-full lg:w-64 px-3.5 py-2 text-sm border border-slate-300 rounded-xl outline-none bg-white">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <label class="cursor-pointer bg-[#EB0A1E] text-white hover:bg-[#C80818] px-3.5 py-2 rounded-xl font-medium text-xs sm:text-sm">Cargar CSVs<input type="file" id="csv-upload" accept=".csv" multiple class="hidden"></label>
-                        <button onclick="normalizeAllStoredPhones()" class="bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-2 rounded-xl font-medium text-xs sm:text-sm">Formatear (+549)</button>
-                        <button onclick="exportSectionCSV('crm')" class="bg-slate-100 border border-slate-300 text-slate-700 px-3 py-2 rounded-xl font-medium text-xs sm:text-sm">Exportar CSV</button>
-                        <button onclick="requestDeleteAll()" class="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-xl font-medium text-xs sm:text-sm">Vaciar</button>
-                    </div>
-                </div>
-                <div class="overflow-x-auto max-h-[540px] overflow-y-auto"><table class="w-full text-left border-collapse min-w-[640px]"><thead class="sticky top-0 z-10"><tr class="bg-white border-b border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 shadow-2xs"><th class="p-3.5">Contacto & WhatsApp</th><th class="p-3.5">Origen / Loc.</th><th class="p-3.5">Estado</th><th class="p-3.5">Acciones y Avance</th></tr></thead><tbody id="crm-table-body" class="divide-y divide-slate-100 text-sm"></tbody></table></div>
-                <div id="crm-empty-state" class="hidden p-8 text-center text-slate-500 text-sm">No hay datos pendientes de envío en No Compra.</div>
-                <div id="crm-waiting-sublist"></div>
-                <div id="crm-classification-sublists" class="p-4 bg-slate-50/70 border-t border-slate-200 space-y-4"></div>
-            </section>
-
             <section id="section-block-gestion" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="px-4 sm:px-6 py-4 bg-indigo-950 text-white flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span><h3 class="text-sm sm:text-base font-bold">2. Gestión Personal</h3></div>
@@ -380,7 +460,7 @@
 
             <section id="section-block-redes" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="px-4 sm:px-6 py-4 bg-pink-950 text-white flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-pink-400"></span><h3 class="text-sm sm:text-base font-bold">3. Redes Sociales</h3></div>
+                    <div class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-pink-400"></span><h3 class="text-sm sm:text-base font-bold">3. Redes Sociales & Meta Ads (Ingreso Automático)</h3></div>
                     <button onclick="openWaTemplatesModal('redes')" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg text-xs font-medium">💬 Mensaje WA</button>
                 </div>
                 <div class="p-4 sm:p-6 border-b border-slate-200 bg-slate-50/70 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
@@ -388,8 +468,8 @@
                     <input type="text" id="redes-phone" placeholder="Teléfono (Ej: 3415678123)" class="px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white outline-none">
                     <button onclick="addRedesContact()" class="bg-pink-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-pink-700">Añadir Contacto</button>
                 </div>
-                <div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[640px]"><thead><tr class="bg-white border-b border-slate-200 text-xs sm:text-sm font-semibold text-slate-600"><th class="p-3.5">Contacto (Redes)</th><th class="p-3.5">Origen / Loc.</th><th class="p-3.5">Estado</th><th class="p-3.5">Acciones y Avance</th></tr></thead><tbody id="redes-table-body" class="divide-y divide-slate-100 text-sm"></tbody></table></div>
-                <div id="redes-empty-state" class="hidden p-8 text-center text-slate-500 text-sm">No hay contactos pendientes de envío desde Redes Sociales.</div>
+                <div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[640px]"><thead><tr class="bg-white border-b border-slate-200 text-xs sm:text-sm font-semibold text-slate-600"><th class="p-3.5">Contacto (Redes / Meta)</th><th class="p-3.5">Origen / Loc.</th><th class="p-3.5">Estado</th><th class="p-3.5">Acciones y Avance</th></tr></thead><tbody id="redes-table-body" class="divide-y divide-slate-100 text-sm"></tbody></table></div>
+                <div id="redes-empty-state" class="hidden p-8 text-center text-slate-500 text-sm">No hay contactos pendientes desde Redes Sociales.</div>
                 <div id="redes-waiting-sublist"></div>
             </section>
 
@@ -482,7 +562,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
                 <div>
                     <h2 class="text-base sm:text-lg font-bold text-slate-900">Cartera de Clientes en Seguimiento</h2>
-                    <p class="text-xs text-slate-500">Todos los contactos que mostraron interés salen de prospección y se gestionan aquí.</p>
+                    <p class="text-xs text-slate-500">Todos los contactos que mostraron interés (incluyendo Meta Ads) salen de prospección y se gestionan aquí con su Ficha Ejecutiva IA.</p>
                 </div>
                 <div class="flex items-center gap-2">
                     <button onclick="openWaTemplatesModal('clientes')" class="bg-slate-100 text-slate-800 px-3 py-2 rounded-xl text-xs font-semibold">💬 Mensaje WA Clientes</button>
@@ -495,7 +575,7 @@
                 <button onclick="setClientesStageFilter('Interesado a Futuro')" id="cli-stage-Interesado a Futuro" class="p-3 rounded-xl border border-amber-200 bg-amber-50/60 text-left"><div class="text-[11px] font-bold text-amber-700 uppercase">A Futuro</div><div class="text-lg font-bold text-amber-900 mt-0.5 tabular-nums" id="cli-count-Futuro">0</div></button>
                 <button onclick="setClientesStageFilter('Entrevista')" id="cli-stage-Entrevista" class="p-3 rounded-xl border border-purple-200 bg-purple-50/60 text-left"><div class="text-[11px] font-bold text-purple-700 uppercase">Entrevistas</div><div class="text-lg font-bold text-purple-900 mt-0.5 tabular-nums" id="cli-count-Entrevista">0</div></button>
                 <button onclick="setClientesStageFilter('Venta')" id="cli-stage-Venta" class="p-3 rounded-xl border border-yellow-300 bg-yellow-50/70 text-left"><div class="text-[11px] font-bold text-yellow-800 uppercase">Ventas</div><div class="text-lg font-bold text-yellow-900 mt-0.5 tabular-nums" id="cli-count-Venta">0</div></button>
-                <a href="#clientes-nocompra-section" class="p-3 rounded-xl border border-rose-200 bg-rose-50/60 text-left block"><div class="text-[11px] font-bold text-rose-700 uppercase">No Compra</div><div class="text-lg font-bold text-rose-900 mt-0.5 tabular-nums" id="cli-count-NoCompra">0</div></a>
+                <button onclick="switchTab('nocompra'); setNoCompraBoxFilter('no_interesa');" class="p-3 rounded-xl border border-rose-200 bg-rose-50/60 text-left"><div class="text-[11px] font-bold text-rose-700 uppercase">No Compra →</div><div class="text-lg font-bold text-rose-900 mt-0.5 tabular-nums" id="cli-count-NoCompra">0</div></button>
             </div>
         </div>
 
@@ -513,16 +593,10 @@
 
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-8">
             <div class="p-4 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
-                <input type="text" id="search-clientes" oninput="renderClientesTable()" placeholder="Buscar cliente, teléfono o modelo..." class="w-full sm:w-72 px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white outline-none">
+                <input type="text" id="search-clientes" oninput="renderClientesTable()" placeholder="Buscar cliente, teléfono, modelo o resumen IA..." class="w-full sm:w-80 px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white outline-none">
             </div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[680px]"><thead><tr class="bg-white border-b border-slate-200 text-xs sm:text-sm font-semibold text-slate-600"><th class="p-3.5">Cliente & WhatsApp</th><th class="p-3.5">Canal</th><th class="p-3.5">Modelo</th><th class="p-3.5">Etapa</th><th class="p-3.5">Acciones</th></tr></thead><tbody id="clientes-table-body" class="divide-y divide-slate-100 text-sm"></tbody></table></div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[720px]"><thead><tr class="bg-white border-b border-slate-200 text-xs sm:text-sm font-semibold text-slate-600"><th class="p-3.5">Cliente & WhatsApp</th><th class="p-3.5">Canal</th><th class="p-3.5">Modelo & Resumen IA</th><th class="p-3.5">Etapa</th><th class="p-3.5">Acciones</th></tr></thead><tbody id="clientes-table-body" class="divide-y divide-slate-100 text-sm"></tbody></table></div>
             <div id="clientes-empty-state" class="hidden p-8 text-center text-slate-500 text-sm">No hay clientes activos en esta etapa todavía.</div>
-        </div>
-
-        <div id="clientes-nocompra-section" class="bg-white rounded-2xl shadow-sm border border-rose-200 overflow-hidden">
-            <div class="px-4 py-3 bg-rose-50 border-b border-rose-200 font-bold text-sm text-rose-900">Lista Aparte — No Compra</div>
-            <div class="overflow-x-auto"><table class="w-full text-left text-sm"><tbody id="clientes-nocompra-body" class="divide-y divide-slate-100"></tbody></table></div>
-            <div id="clientes-nocompra-empty" class="p-6 text-center text-slate-400 text-xs">Sin clientes marcados como No Compra.</div>
         </div>
     </main>
 
@@ -753,7 +827,7 @@
                 <div>
                     <span class="px-2.5 py-1 rounded-full bg-[#EB0A1E] text-white text-[10px] font-extrabold uppercase tracking-wider">Uso Interno • Cotizador Oficial TCFA Noviembre 2026</span>
                     <h2 class="text-lg sm:text-2xl font-extrabold mt-2">🏦 Cotizador Prendario TCFA, Bancos & Explicativo Amigable IA</h2>
-                    <p class="text-xs sm:text-sm text-zinc-300 mt-1">Cotizá con la lista oficial 0 km Noviembre 2026, simulá las 5 líneas de TCFA + BNA y obtené al instante una explicación simple para el cliente.</p>
+                    <p class="text-xs sm:text-sm text-zinc-300 mt-1">Cotizá con la lista oficial 0 km Noviembre 2026, simulá las 6 líneas de TCFA + BNA y obtené al instante una explicación simple para el cliente.</p>
                 </div>
             </div>
         </div>
@@ -848,7 +922,7 @@
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-lg">
         <div class="grid grid-cols-5 h-16">
             <button onclick="switchTab('botonera')" id="mob-nav-botonera" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[#EB0A1E]"><span class="text-base">🏠</span><span>Panel</span></button>
-            <button onclick="switchTab('contactos')" id="mob-nav-contactos" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-500"><span class="text-base">📋</span><span>Bases</span></button>
+            <button onclick="switchTab('nocompra')" id="mob-nav-nocompra" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-500"><span class="text-base">🔄</span><span>No Compra</span></button>
             <button onclick="switchTab('clientes')" id="mob-nav-clientes" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-500"><span class="text-base">👥</span><span>Clientes</span></button>
             <button onclick="switchTab('planes')" id="mob-nav-planes" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-500"><span class="text-base">🚗</span><span>Vehículos</span></button>
             <button onclick="openWaAiAssistantModal()" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-emerald-700"><span class="text-base">🤖</span><span>Sofi 3.0</span></button>
@@ -973,7 +1047,7 @@
     <div id="share-jpg-wa-modal" class="fixed inset-0 bg-slate-900/60 z-[70] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3"><div class="flex justify-between items-center"><h3 class="font-bold">📲 Compartir JPG</h3><button onclick="closeShareJpgWaModal()">✕</button></div><p id="share-jpg-wa-filename" class="text-xs text-slate-500"></p></div></div>
     <div id="edit-modal" class="fixed inset-0 bg-slate-900/50 z-[60] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-lg p-5 space-y-3"><div class="flex justify-between items-center border-b pb-2"><h3 class="font-bold">Editar Contacto</h3><button onclick="closeEditModal()">✕</button></div><input type="hidden" id="edit-id"><div class="grid grid-cols-2 gap-3"><input type="text" id="edit-name" placeholder="Nombre" class="px-3 py-2 text-sm border rounded-xl"><input type="text" id="edit-phone" placeholder="Teléfono" class="px-3 py-2 text-sm border rounded-xl"></div><div class="grid grid-cols-2 gap-3"><input type="text" id="edit-reference" placeholder="Referencia" class="px-3 py-2 text-sm border rounded-xl"><select id="edit-model" class="px-3 py-2 text-sm border rounded-xl bg-white"><option value="">Sin modelo</option></select></div><select id="edit-status" class="w-full px-3 py-2 text-sm border rounded-xl bg-white"><option value="Pendiente">Pendiente</option><option value="Llamada Realizada">Llamada Realizada</option><option value="Mensaje Enviado (48h)">Mensaje Enviado (48h)</option><option value="Sin Respuesta 24h">Sin Respuesta 24h</option><option value="Contestó">Contestó</option><option value="Interesado">Interesado</option><option value="Interesado a Futuro">Interesado a Futuro</option><option value="Entrevista">Entrevista</option><option value="Venta">Venta</option><option value="No Compra">No Compra</option></select><textarea id="edit-obs" rows="2" placeholder="Observaciones..." class="w-full px-3 py-2 text-sm border rounded-xl"></textarea><div class="flex justify-end gap-2"><button onclick="closeEditModal()" class="px-4 py-2 text-sm">Cancelar</button><button onclick="saveEdit()" class="px-5 py-2 bg-[#EB0A1E] text-white text-sm font-bold rounded-xl">Guardar</button></div></div></div>
     <div id="schedule-modal" class="fixed inset-0 bg-slate-900/60 z-[68] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3"><h3 class="font-bold">📅 Agendar Compromiso</h3><input type="hidden" id="sched-contact-id"><div id="sched-client-picker-box" class="hidden"><select id="sched-client-select" class="w-full px-3 py-2 text-sm border rounded-xl bg-white"></select></div><select id="sched-type-select" class="w-full px-3 py-2 text-sm border rounded-xl bg-white"><option value="Entrevista">Entrevista</option><option value="Interesado a Futuro">Interesado a Futuro</option></select><div class="grid grid-cols-2 gap-2"><input type="date" id="sched-date-input" class="px-3 py-2 text-sm border rounded-xl"><input type="time" id="sched-time-input" value="10:30" class="px-3 py-2 text-sm border rounded-xl"></div><input type="text" id="sched-note-input" placeholder="Ej: Salón Ginza" class="w-full px-3 py-2 text-sm border rounded-xl"><div class="flex justify-end gap-2"><button onclick="closeScheduleModal()" class="px-4 py-2 text-sm">Cancelar</button><button onclick="confirmScheduleCommitment()" class="px-4 py-2 bg-[#EB0A1E] text-white text-sm font-bold rounded-xl">Guardar</button></div></div></div>
-    <div id="wa-templates-modal" class="fixed inset-0 bg-slate-900/60 z-[66] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-2xl p-5 space-y-3 max-h-[85vh] overflow-y-auto"><div class="flex justify-between items-center"><h3 class="font-bold">Mensajes Predeterminados</h3><button onclick="closeWaTemplatesModal()">✕</button></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"><div><label class="font-bold">No Compra</label><textarea id="tpl-input-crm" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Gestión</label><textarea id="tpl-input-gestion" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Redes</label><textarea id="tpl-input-redes" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Salesforce</label><textarea id="tpl-input-salesforce" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Convencional</label><textarea id="tpl-input-convencional" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Cancelados</label><textarea id="tpl-input-cancelados" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Rescindidos</label><textarea id="tpl-input-rescindidos" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Clientes</label><textarea id="tpl-input-clientes" rows="2" class="w-full p-2 border rounded-xl"></textarea></div></div><div class="flex justify-end gap-2"><button onclick="closeWaTemplatesModal()" class="px-4 py-2 text-sm">Cancelar</button><button onclick="saveWaTemplates()" class="px-4 py-2 bg-[#EB0A1E] text-white text-sm font-bold rounded-xl">Guardar</button></div></div></div>
+    <div id="wa-templates-modal" class="fixed inset-0 bg-slate-900/60 z-[66] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-2xl p-5 space-y-3 max-h-[85vh] overflow-y-auto"><div class="flex justify-between items-center"><h3 class="font-bold">Mensajes Predeterminados (Con Filtro Inteligente de Nombre)</h3><button onclick="closeWaTemplatesModal()">✕</button></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"><div><label class="font-bold">No Compra</label><textarea id="tpl-input-crm" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Gestión</label><textarea id="tpl-input-gestion" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Redes</label><textarea id="tpl-input-redes" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Salesforce</label><textarea id="tpl-input-salesforce" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Convencional</label><textarea id="tpl-input-convencional" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Cancelados</label><textarea id="tpl-input-cancelados" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Rescindidos</label><textarea id="tpl-input-rescindidos" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Clientes</label><textarea id="tpl-input-clientes" rows="2" class="w-full p-2 border rounded-xl"></textarea></div></div><div class="flex justify-end gap-2"><button onclick="closeWaTemplatesModal()" class="px-4 py-2 text-sm">Cancelar</button><button onclick="saveWaTemplates()" class="px-4 py-2 bg-[#EB0A1E] text-white text-sm font-bold rounded-xl">Guardar</button></div></div></div>
     <div id="backup-modal" class="fixed inset-0 bg-slate-900/50 z-[65] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3"><div class="flex justify-between items-center"><h3 class="font-bold">Sala Firebase, Respaldo & Móvil</h3><button onclick="closeBackupModal()">✕</button></div><div class="flex gap-2"><input type="text" id="sync-room-input" class="flex-1 px-3 py-2 text-sm border rounded-xl"><button onclick="changeSyncRoom()" class="px-3 py-2 bg-[#EB0A1E] text-white rounded-xl text-xs font-bold">Aplicar</button></div><button onclick="exportBackupFile()" class="w-full py-2 bg-slate-100 rounded-xl text-xs font-bold">Descargar Copia JSON</button><button onclick="closeBackupModal(); openWaBridgeModal();" class="w-full py-2 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold">📲 Vinculación MacroDroid (Auto-WA Móvil)</button></div></div>
     <div id="wa-bridge-modal" class="fixed inset-0 bg-slate-900/60 z-[66] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-xl p-5 space-y-3"><div class="flex justify-between items-center"><h3 class="font-bold">📲 Vinculación MacroDroid</h3><button onclick="closeWaBridgeModal()">✕</button></div><div class="flex gap-2"><input type="text" id="wa-webhook-url" readonly class="flex-1 px-3 py-2 text-xs font-mono bg-slate-100 border rounded-xl"><button onclick="copyWaWebhookUrl()" class="px-3 py-2 bg-[#EB0A1E] text-white rounded-xl text-xs font-bold">Copiar URL</button></div><div id="wa-incoming-logs" class="max-h-36 overflow-y-auto border rounded-xl divide-y text-xs"></div></div></div>
     <div id="sf-sync-modal" class="fixed inset-0 bg-slate-900/60 z-[67] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-xl p-5 space-y-3"><div class="flex justify-between items-center"><h3 class="font-bold">🔄 Salesforce Sync</h3><button onclick="closeSalesforceSyncModal()">✕</button></div><input type="text" id="sf-inbound-url" readonly class="w-full px-2 py-1.5 text-xs font-mono bg-slate-100 border rounded-lg"><input type="text" id="sf-outbound-url" readonly class="w-full px-2 py-1.5 text-xs font-mono bg-slate-100 border rounded-lg"></div></div>
@@ -1017,9 +1091,9 @@
                             <select id="camp-area-select" onchange="previewCampaignCandidates()" class="px-2 py-2 text-xs font-bold border border-slate-300 rounded-xl bg-white">
                                 <option value="all">Todos Cód. Área</option><option value="341">341 (Rosario)</option><option value="11">11 (CABA/GBA)</option><option value="351">351 (Córdoba)</option><option value="342">342 (Santa Fe)</option>
                             </select>
-                            <input type="number" id="camp-batch-size" value="15" onchange="previewCampaignCandidates()" class="px-2.5 py-2 text-xs font-bold border border-slate-300 rounded-xl tabular-nums" title="Cantidad aleatoria">
+                            <input type="number" id="camp-batch-size" value="10" onchange="previewCampaignCandidates()" class="px-2.5 py-2 text-xs font-bold border border-slate-300 rounded-xl tabular-nums" title="Cantidad aleatoria">
                         </div>
-                        <textarea id="camp-base-message" rows="3" class="w-full p-2.5 text-xs border border-slate-300 rounded-xl outline-none">Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo. Estamos actualizando nuestra base de clientes y vimos que en su momento consultaste por un vehículo de la marca. Contame, ¿seguís evaluando la compra de un auto?</textarea>
+                        <textarea id="camp-base-message" rows="3" class="w-full p-2.5 text-xs border border-slate-300 rounded-xl outline-none">Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo de Toyota Ginza. Estamos actualizando nuestra base de clientes y vimos que en su momento consultaste por un vehículo de la marca. Contame, ¿seguís evaluando la compra de un auto?</textarea>
                         <div class="flex items-center justify-between text-[11px]"><span id="camp-candidates-info">0 disponibles (aleatorio)</span><button onclick="enqueueSelectedCampaignBatch()" class="px-3.5 py-2 rounded-xl bg-[#0A0A0C] text-white text-xs font-bold">+ Agregar Aleatorios</button></div>
                         <div class="pt-2.5 border-t border-slate-200 space-y-1.5">
                             <div class="text-[10px] font-extrabold uppercase text-emerald-800">🧪 Tester Real a Mi Número (Simula Salida Masiva)</div>
@@ -1047,7 +1121,7 @@
         </div>
     </div>
 
-    <!-- MODAL FICHA INDIVIDUAL DEL CLIENTE -->
+    <!-- MODAL FICHA INDIVIDUAL DEL CLIENTE (CON RESUMEN EJECUTIVO IA DE CONCEPTOS) -->
     <div id="client-profile-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[71] hidden flex items-center justify-center p-3 sm:p-4">
         <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden border border-slate-200">
             <div class="px-5 py-4 bg-[#0A0A0C] text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
@@ -1067,24 +1141,35 @@
             <div class="flex-1 overflow-y-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 bg-slate-50">
                 <div class="lg:col-span-5 space-y-3 bg-white p-4 rounded-2xl border border-slate-200">
                     <input type="hidden" id="profile-contact-id">
-                    <input type="text" id="profile-name" class="w-full px-3 py-2 text-xs font-bold border rounded-xl">
-                    <input type="text" id="profile-phone" class="w-full px-3 py-2 text-xs font-bold border rounded-xl">
+                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Nombre</label><input type="text" id="profile-name" class="w-full px-3 py-2 text-xs font-bold border rounded-xl"></div>
+                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Teléfono</label><input type="text" id="profile-phone" class="w-full px-3 py-2 text-xs font-bold border rounded-xl"></div>
                     <div class="grid grid-cols-2 gap-2">
-                        <select id="profile-model" class="px-2.5 py-2 text-xs font-bold border rounded-xl bg-white"></select>
-                        <select id="profile-status" class="px-2.5 py-2 text-xs font-bold border rounded-xl bg-white"><option value="Pendiente">Pendiente</option><option value="Mensaje Enviado (48h)">Mensaje Enviado (48h)</option><option value="Sin Respuesta 24h">Sin Respuesta 24h</option><option value="Contestó">Contestó</option><option value="Interesado">Interesado</option><option value="Interesado a Futuro">Interesado a Futuro</option><option value="Entrevista">Entrevista</option><option value="Venta">Venta</option><option value="No Compra">No Compra</option></select>
+                        <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Modelo</label><select id="profile-model" class="w-full px-2.5 py-2 text-xs font-bold border rounded-xl bg-white"></select></div>
+                        <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Etapa</label><select id="profile-status" class="w-full px-2.5 py-2 text-xs font-bold border rounded-xl bg-white"><option value="Pendiente">Pendiente</option><option value="Mensaje Enviado (48h)">Mensaje Enviado (48h)</option><option value="Sin Respuesta 24h">Sin Respuesta 24h</option><option value="Contestó">Contestó</option><option value="Interesado">Interesado</option><option value="Interesado a Futuro">Interesado a Futuro</option><option value="Entrevista">Entrevista</option><option value="Venta">Venta</option><option value="No Compra">No Compra</option></select></div>
                     </div>
-                    <textarea id="profile-obs" rows="3" class="w-full px-3 py-2 text-xs border rounded-xl"></textarea>
+                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Observaciones</label><textarea id="profile-obs" rows="2" class="w-full px-3 py-2 text-xs border rounded-xl"></textarea></div>
                     <div class="flex gap-2">
                         <button onclick="saveClientProfileChanges()" class="flex-1 py-2.5 rounded-xl bg-[#EB0A1E] text-white text-xs font-bold">💾 Guardar Ficha</button>
                         <button onclick="openProfileWhatsAppChat()" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">🟢 WA</button>
                     </div>
                 </div>
-                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 flex flex-col overflow-hidden min-h-[340px]">
-                    <div class="p-3 bg-slate-100 border-b text-xs font-extrabold text-slate-800">💬 Historial & Entrenamiento Directo con Tu Estilo</div>
-                    <div id="profile-chat-history" class="flex-1 p-3.5 space-y-2 overflow-y-auto bg-[#efeae2]/60 max-h-[240px]"></div>
-                    <div class="p-3 bg-white border-t flex gap-2">
-                        <input type="text" id="profile-advisor-msg-input" onkeydown="if(event.key==='Enter') logManualAdvisorMessage()" placeholder="Escribí cómo responderías vos para que Sofía aprenda tu estilo..." class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none">
-                        <button onclick="logManualAdvisorMessage()" class="px-3.5 py-2 rounded-xl bg-[#0A0A0C] text-white text-xs font-bold">🧠 Enseñar</button>
+                <div class="lg:col-span-7 space-y-3 flex flex-col">
+                    <!-- FICHA EJECUTIVA IA CON CONCEPTOS GENERALES DE LA CHARLA -->
+                    <div class="p-3.5 rounded-2xl bg-indigo-50/80 border-2 border-indigo-200 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold uppercase text-indigo-950">🧠 Ficha Ejecutiva IA (Conceptos Generales de la Charla)</span>
+                            <button id="btn-gen-profile-summary" onclick="generateClientAiSummary()" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold">🔄 Actualizar Resumen</button>
+                        </div>
+                        <div id="profile-ai-summary-box" class="p-2.5 rounded-xl bg-white border border-indigo-200 text-xs text-slate-800 leading-relaxed whitespace-pre-line">Sin conversación analizada aún.</div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 flex-1 flex flex-col overflow-hidden min-h-[240px]">
+                        <div class="p-3 bg-slate-100 border-b text-xs font-extrabold text-slate-800">💬 Historial & Entrenamiento Directo con Tu Estilo</div>
+                        <div id="profile-chat-history" class="flex-1 p-3.5 space-y-2 overflow-y-auto bg-[#efeae2]/60 max-h-[200px]"></div>
+                        <div class="p-3 bg-white border-t flex gap-2">
+                            <input type="text" id="profile-advisor-msg-input" onkeydown="if(event.key==='Enter') logManualAdvisorMessage()" placeholder="Escribí cómo responderías vos para que Sofía aprenda tu estilo..." class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none">
+                            <button onclick="logManualAdvisorMessage()" class="px-3.5 py-2 rounded-xl bg-[#0A0A0C] text-white text-xs font-bold">🧠 Enseñar</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1100,9 +1185,9 @@
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
                             <h3 class="text-base sm:text-lg font-extrabold">Sofi 3.0 — Asesora Virtual WhatsApp</h3>
-                            <span id="wa-ai-cloud-brain-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-500/20 text-sky-200 border border-sky-400/30">☁️ Cerebro Híbrido (0-Tokens + Groq + Gemini)</span>
+                            <span id="wa-ai-cloud-brain-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-500/20 text-sky-200 border border-sky-400/30">☁️ Modo Prueba (Sandbox) + 24/7</span>
                         </div>
-                        <p class="text-xs text-zinc-300">Respuestas instantáneas sin cuota + Groq (14.400/día gratis) + Google Gemini • Conexión Directa 24/7.</p>
+                        <p class="text-xs text-zinc-300">Respuestas instantáneas sin cuota + Google Gemini + respaldo gratuito Groq (14.400/día) • Meta Ads Auto-Lead.</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -1128,7 +1213,7 @@
                         </div>
                         <div class="pt-1 border-t border-slate-100 space-y-1">
                             <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-extrabold uppercase text-amber-800">⚡ Motor Principal Groq (14.400/día sin tarjeta)</span>
+                                <span class="text-[10px] font-extrabold uppercase text-amber-800">⚡ Respaldo Groq (14.400/día sin tarjeta)</span>
                                 <a href="https://console.groq.com/keys" target="_blank" class="text-[10px] font-bold text-sky-700 underline">Obtener Key gratis →</a>
                             </div>
                             <div class="flex gap-1.5">
@@ -1145,20 +1230,20 @@
                             </div>
                             <div class="space-y-1 text-[11px] tabular-nums">
                                 <div class="flex justify-between">
-                                    <span class="text-zinc-300">⚡ Groq (Prioridad 1):</span>
-                                    <span id="usage-groq-label" class="font-extrabold text-emerald-300">0 / 14.400 (14.400 disp.)</span>
-                                </div>
-                                <div class="w-full bg-zinc-800 rounded-full h-1.5 overflow-hidden">
-                                    <div id="usage-groq-bar" class="bg-emerald-500 h-1.5 rounded-full transition-all" style="width: 0%"></div>
-                                </div>
-                            </div>
-                            <div class="space-y-1 text-[11px] tabular-nums pt-0.5">
-                                <div class="flex justify-between">
-                                    <span class="text-zinc-300">💎 Gemini (Respaldo):</span>
+                                    <span class="text-zinc-300">💎 Gemini (Principal):</span>
                                     <span id="usage-gemini-label" class="font-extrabold text-sky-300">0 / 60 (60 disp.)</span>
                                 </div>
                                 <div class="w-full bg-zinc-800 rounded-full h-1.5 overflow-hidden">
                                     <div id="usage-gemini-bar" class="bg-sky-500 h-1.5 rounded-full transition-all" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1 text-[11px] tabular-nums pt-0.5">
+                                <div class="flex justify-between">
+                                    <span class="text-zinc-300">⚡ Groq (Respaldo):</span>
+                                    <span id="usage-groq-label" class="font-extrabold text-emerald-300">0 / 14.400 (14.400 disp.)</span>
+                                </div>
+                                <div class="w-full bg-zinc-800 rounded-full h-1.5 overflow-hidden">
+                                    <div id="usage-groq-bar" class="bg-emerald-500 h-1.5 rounded-full transition-all" style="width: 0%"></div>
                                 </div>
                             </div>
                             <div class="flex justify-between items-center text-[10px] text-zinc-400 pt-1 border-t border-white/10 tabular-nums">
@@ -1213,7 +1298,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-extrabold text-amber-950">
                                 <input type="checkbox" id="wa-ai-sandbox-enabled" checked onchange="saveWaAiConfig()" class="accent-amber-600 w-4 h-4">
-                                <span>🧪 Modo Prueba (Sandbox — Solo responde a Testers autorizados)</span>
+                                <span>🧪 Modo Prueba ACTIVO (Sandbox — Solo responde a Testers autorizados)</span>
                             </label>
                             <span id="wa-ai-sandbox-count" class="px-2 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-extrabold">0 tester(s)</span>
                         </div>
@@ -1401,25 +1486,66 @@
         let convencionalContacts = [], canceladosContacts = [], rescindidosContacts = [];
         let convencionalSellers = [], plansHistory = [], currentPlanJpgs = [];
         let marketPlansCatalog = [...DEFAULT_MARKET_PLANS];
+        let clientAiSummaries = JSON.parse(localStorage.getItem('crm_client_ai_summaries') || '{}');
 
         let waTemplates = {
-            crm: "Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo. Estamos actualizando nuestra base de clientes y vimos que en su momento consultaste por un vehículo de la marca. Contame, ¿seguís evaluando la compra de un auto?",
-            gestion: "Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo. Contame, ¿en qué te puedo ayudar hoy?",
-            redes: "Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo. Vi tu consulta en redes, contame qué estabas buscando.",
-            salesforce: "Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo. Contame, ¿en qué modelo te puedo asesorar hoy?",
-            convencional: "Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo. Contame qué vehículo estabas evaluando.",
-            cancelados: "Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo. Te escribo por tu plan anterior, ¿charlamos un minuto?",
-            rescindidos: "Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo. Te contacto respecto a tu plan anterior.",
+            crm: "Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo de Toyota Ginza. Estamos actualizando nuestra base de clientes y vimos que en su momento consultaste por un vehículo de la marca. Contame, ¿seguís evaluando la compra de un auto?",
+            gestion: "Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo de Toyota Ginza. Contame, ¿en qué te puedo ayudar hoy?",
+            redes: "Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo de Toyota Ginza. Vi tu consulta en redes, contame qué estabas buscando.",
+            salesforce: "Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo de Toyota Ginza. Contame, ¿en qué modelo te puedo asesorar hoy?",
+            convencional: "Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo de Toyota Ginza. Contame qué vehículo estabas evaluando.",
+            cancelados: "Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo de Toyota Ginza. Te escribo por tu plan anterior, ¿charlamos un minuto?",
+            rescindidos: "Hola {nombre}, ¿cómo estás? Soy Sofía, asistente virtual de Gonzalo de Toyota Ginza. Te contacto respecto a tu plan anterior.",
             clientes: "Hola {nombre}, ¿cómo venís con lo que estuvimos viendo?"
+        };
+        let noCompraAutopilot = JSON.parse(localStorage.getItem('crm_nocompra_autopilot') || 'null') || {
+            enabled: false,
+            dailyLimit: 40,
+            batchSize: 10,
+            scheduleHours: [10, 12, 15, 19],
+            template: waTemplates.crm
         };
         let goals = {
             weekly: { llamadas: 100, mensajes: 150, interesados: 25, entrevistas: 10, ventas: 5 },
             monthly: { llamadas: 400, mensajes: 600, interesados: 100, entrevistas: 40, ventas: 20 }
         };
         let activeTab = 'botonera', activeContactosSubView = 'all', currentClientesStage = 'Todos';
+        let activeNoCompraBox = 'sin_contactar';
         let latestAiSuggestedWeekly = null;
         let agendaViewYear = new Date().getFullYear(), agendaViewMonth = new Date().getMonth();
         let selectedAgendaDate = new Date().toISOString().split('T')[0];
+
+        // ============================================================================
+        // FILTRO INTELIGENTE DE NOMBRE PARA SALUDOS (EVITA EMPRESAS O APODOS)
+        // ============================================================================
+        function resolveGreetingFirstName(rawName) {
+            const cleaned = String(rawName || '').replace(/[^\p{L}\p{N}\s.'-]/gu, ' ').replace(/\s+/g, ' ').trim();
+            if (!cleaned) return '';
+            const norm = cleaned.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+            const nonHumanPatterns = /\b(srl|sa|sas|sh|sociedad|transporte|transportes|logistica|fletes|constructora|construcciones|estudio|taller|agro|agropecuaria|ferreteria|tienda|distribuidora|comercial|inmobiliaria|consultora|clinica|farmacia|supermercado|almacen|carniceria|panaderia|metalurgica|servicios|grupo|hnos|hermanos|soy|canalla|leproso|central|newells|nob|boca|river|sin nombre|cliente|usuario|lead|whatsapp|admin|info|ventas|compras)\b/;
+            if (nonHumanPatterns.test(norm)) return '';
+            if (/\d/.test(cleaned)) return '';
+
+            const words = cleaned.split(' ').filter(Boolean);
+            if (words.length > 4) return '';
+            const first = words[0];
+            if (!first || first.length < 2 || first.length > 16) return '';
+            if (/^(el|la|los|las|un|una|de|del|don|sr|sra)$/i.test(first)) return '';
+
+            return first.charAt(0).toUpperCase() + first.slice(1).toLowerCase();
+        }
+
+        function formatPersonalizedTemplate(templateStr, rawName) {
+            const firstName = resolveGreetingFirstName(rawName);
+            let msg = String(templateStr || waTemplates.crm);
+            if (firstName) {
+                msg = msg.replace(/\{nombre\}/gi, firstName);
+            } else {
+                msg = msg.replace(/Hola\s*\{nombre\}\s*,?/gi, 'Hola,').replace(/\{nombre\}/gi, '');
+            }
+            return msg.replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ').trim();
+        }
 
         // ============================================================================
         // STORAGE & SYNC
@@ -1456,6 +1582,8 @@
                     localStorage.setItem('convencional_sellers', JSON.stringify(convencionalSellers));
                     localStorage.setItem('crm_wa_templates', JSON.stringify(waTemplates));
                     localStorage.setItem('crm_goals', JSON.stringify(goals));
+                    localStorage.setItem('crm_nocompra_autopilot', JSON.stringify(noCompraAutopilot));
+                    localStorage.setItem('crm_client_ai_summaries', JSON.stringify(clientAiSummaries));
                     localStorage.setItem('plans_history', JSON.stringify(plansHistory.map(({ jpgPages, pdfDataUrl, ...rest }) => rest)));
                 } catch (e) {}
             },
@@ -1518,7 +1646,7 @@
                 updatedAt: ts,
                 kpis, crmContacts, gestionContacts, redesContacts, salesforceContacts,
                 convencionalContacts, canceladosContacts, rescindidosContacts,
-                convencionalSellers, plansHistory: lightPlans, waTemplates, goals
+                convencionalSellers, plansHistory: lightPlans, waTemplates, goals, noCompraAutopilot
             };
         }
 
@@ -1540,6 +1668,7 @@
             if (Array.isArray(data.convencionalSellers)) convencionalSellers = data.convencionalSellers;
             if (data.waTemplates) waTemplates = { ...waTemplates, ...data.waTemplates };
             if (data.goals) goals = data.goals;
+            if (data.noCompraAutopilot) noCompraAutopilot = { ...noCompraAutopilot, ...data.noCompraAutopilot };
             if (Array.isArray(data.plansHistory)) plansHistory = data.plansHistory;
             persistToLocalStorageOnly();
             renderAllTables();
@@ -1755,7 +1884,160 @@
         };
 
         // ============================================================================
-        // ENVÍO MASIVO IA + TESTER REAL + CLASIFICACIÓN AUTOMÁTICA POST-CHARLA
+        // GESTIÓN EXCLUSIVA RECUPERO NO COMPRA (5 BANDEJAS + PILOTO LUN-VIE 40/DÍA)
+        // ============================================================================
+        window.setNoCompraBoxFilter = function(boxKey) {
+            activeNoCompraBox = boxKey;
+            const keys = ['sin_contactar', 'esperando', 'no_contesto', 'interesado_futuro', 'no_interesa'];
+            const activeStyles = {
+                sin_contactar: 'p-3 rounded-2xl border-2 border-[#0A0A0C] bg-[#0A0A0C] text-white text-left transition-all',
+                esperando: 'p-3 rounded-2xl border-2 border-teal-700 bg-teal-600 text-white text-left transition-all',
+                no_contesto: 'p-3 rounded-2xl border-2 border-amber-600 bg-amber-500 text-zinc-950 text-left transition-all',
+                interesado_futuro: 'p-3 rounded-2xl border-2 border-emerald-700 bg-emerald-600 text-white text-left transition-all',
+                no_interesa: 'p-3 rounded-2xl border-2 border-rose-700 bg-rose-600 text-white text-left transition-all'
+            };
+            const inactiveStyles = {
+                sin_contactar: 'p-3 rounded-2xl border border-slate-200 bg-white hover:border-slate-400 text-left transition-all',
+                esperando: 'p-3 rounded-2xl border border-teal-200 bg-teal-50/70 text-left transition-all',
+                no_contesto: 'p-3 rounded-2xl border border-amber-300 bg-amber-50/70 text-left transition-all',
+                interesado_futuro: 'p-3 rounded-2xl border border-emerald-300 bg-emerald-50/70 text-left transition-all',
+                no_interesa: 'p-3 rounded-2xl border border-rose-300 bg-rose-50/70 text-left transition-all'
+            };
+            keys.forEach(k => {
+                const btn = document.getElementById(`nc-box-btn-${k}`);
+                if (btn) btn.className = k === boxKey ? activeStyles[k] : inactiveStyles[k];
+            });
+            renderNoCompraDedicatedTab();
+        };
+
+        window.saveNoCompraAutopilotConfig = async function() {
+            noCompraAutopilot.enabled = Boolean(document.getElementById('nc-autopilot-enabled')?.checked);
+            const tplVal = document.getElementById('nc-autopilot-template')?.value.trim();
+            if (tplVal) {
+                noCompraAutopilot.template = tplVal;
+                waTemplates.crm = tplVal;
+            }
+            saveLocalData(true);
+            renderNoCompraDedicatedTab();
+            await SOFIA_AI.syncBrainToFirebase();
+            showToast(noCompraAutopilot.enabled ? "🤖 Piloto Lun–Vie No Compra ACTIVADO (40/día)" : "⏸️ Piloto Lun–Vie No Compra en pausa");
+        };
+
+        window.runNoCompraManualBatch10 = async function() {
+            const pool = crmContacts.filter(c => !isClientStatus(c.status) && c.status !== 'Mensaje Enviado (48h)' && c.status !== 'Sin Respuesta 24h' && c.phone);
+            if (pool.length === 0) {
+                showToast("⚠️ No quedan contactos en 'Sin Contactar' de No Compra");
+                return;
+            }
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            const batch = pool.slice(0, 10);
+            const tpl = noCompraAutopilot.template || waTemplates.crm;
+            const workerBase = (SOFIA_AI.config.workerUrl || '').replace(/\/$/, '');
+
+            for (const c of batch) {
+                const personalized = formatPersonalizedTemplate(tpl, c.name);
+                c.status = 'Mensaje Enviado (48h)';
+                c.lastOutreachChannel = 'crm';
+                c.lastOutreachMsg = personalized;
+                c.lastOutreachAt = Date.now();
+                SOFIA_AI.chats[c.id] = [{ role: 'model', text: personalized, ts: Date.now() }];
+
+                if (workerBase && SOFIA_AI.config.metaPhoneNumberId && SOFIA_AI.config.metaWaToken) {
+                    fetch(`${workerBase}/outgoing-campaign?room=${encodeURIComponent(syncRoom)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ phone: formatPhoneAR(c.phone), text: personalized, channel: 'crm', contactId: c.id, name: c.name })
+                    }).catch(() => {});
+                }
+            }
+            SOFIA_AI.saveChats();
+            saveLocalData(true);
+            renderAllTables();
+            updateDashboard();
+            showToast(`🎲 Tanda de ${batch.length} contactos aleatorios enviada con filtro inteligente de nombre`);
+        };
+
+        window.renderNoCompraDedicatedTab = async function() {
+            const enEl = document.getElementById('nc-autopilot-enabled');
+            const tplEl = document.getElementById('nc-autopilot-template');
+            const badgeEl = document.getElementById('nc-autopilot-status-badge');
+            if (enEl) enEl.checked = Boolean(noCompraAutopilot.enabled);
+            if (tplEl && !tplEl.value) tplEl.value = noCompraAutopilot.template || waTemplates.crm;
+            if (badgeEl) {
+                badgeEl.textContent = noCompraAutopilot.enabled ? 'ACTIVO LUN–VIE (40/DÍA)' : 'PAUSADO (MODO PRUEBA)';
+                badgeEl.className = noCompraAutopilot.enabled
+                    ? 'px-2.5 py-0.5 rounded-full bg-emerald-500 text-zinc-950 text-[10px] font-extrabold'
+                    : 'px-2.5 py-0.5 rounded-full bg-zinc-700 text-zinc-200 text-[10px] font-extrabold';
+            }
+
+            const sinContactar = crmContacts.filter(c => !isClientStatus(c.status) && c.status !== 'Mensaje Enviado (48h)' && c.status !== 'Sin Respuesta 24h');
+            const esperando = crmContacts.filter(c => c.status === 'Mensaje Enviado (48h)');
+            const noContesto = crmContacts.filter(c => c.status === 'Sin Respuesta 24h');
+            const interesadoFuturo = crmContacts.filter(c => c.status === 'Interesado' || c.status === 'Interesado a Futuro' || c.status === 'Entrevista' || c.status === 'Venta');
+            const noInteresa = crmContacts.filter(c => c.status === 'No Compra');
+
+            const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setTxt('nc-count-sin_contactar', sinContactar.length);
+            setTxt('nc-count-esperando', esperando.length);
+            setTxt('nc-count-no_contesto', noContesto.length);
+            setTxt('nc-count-interesado_futuro', interesadoFuturo.length);
+            setTxt('nc-count-no_interesa', noInteresa.length);
+            setTxt('nav-nocompra-badge', sinContactar.length);
+
+            const boxTitles = {
+                sin_contactar: '1. Sin Contactar (Cola Virgen)',
+                esperando: '2. Esperando Respuesta (< 24h)',
+                no_contesto: '3. No Contestó (+24h)',
+                interesado_futuro: '4. Le Interesa / A Futuro',
+                no_interesa: '5. No le Interesa (Con Motivo)'
+            };
+            setTxt('nc-active-box-label', `Bandeja: ${boxTitles[activeNoCompraBox] || ''}`);
+
+            let list = sinContactar;
+            if (activeNoCompraBox === 'esperando') list = esperando;
+            else if (activeNoCompraBox === 'no_contesto') list = noContesto;
+            else if (activeNoCompraBox === 'interesado_futuro') list = interesadoFuturo;
+            else if (activeNoCompraBox === 'no_interesa') list = noInteresa;
+
+            const searchQ = String(document.getElementById('search-crm')?.value || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+            const filtered = list.filter(c => {
+                if (!searchQ) return true;
+                const hay = `${c.name || ''} ${c.phone || ''} ${formatPhoneAR(c.phone || '')} ${c.noInterestReason || ''} ${c.observations || ''}`.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+                return hay.includes(searchQ);
+            });
+
+            const tbody = document.getElementById('nocompra-dedicated-body');
+            const emptyEl = document.getElementById('nocompra-dedicated-empty');
+            if (!tbody) return;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyEl?.classList.remove('hidden');
+            } else {
+                emptyEl?.classList.add('hidden');
+                tbody.innerHTML = filtered.slice(0, 200).map(c => {
+                    const detectedName = resolveGreetingFirstName(c.name);
+                    const saludoPreview = detectedName ? `Saludo: "Hola ${detectedName}..."` : `Saludo: "Hola..." (filtro empresa/apodo)`;
+                    const summaryText = clientAiSummaries[c.id]?.summary || c.noInterestReason || c.observations || '-';
+                    return `<tr>
+                        <td class="p-3.5 font-bold">
+                            <button onclick="openClientProfileModal('${c.id}')" class="text-left hover:text-[#EB0A1E] underline decoration-slate-300">${c.name || 'Sin Nombre'}</button>
+                            <div class="text-xs text-emerald-700 font-normal">${formatPhoneAR(c.phone)}</div>
+                            <div class="text-[10px] font-normal ${detectedName ? 'text-slate-500' : 'text-amber-700 font-semibold'}">${saludoPreview}</div>
+                        </td>
+                        <td class="p-3.5"><span class="px-2 py-0.5 rounded-full text-xs ${getStatusBadgeClass(c.status)}">${c.status}</span></td>
+                        <td class="p-3.5 text-xs text-slate-600 max-w-xs truncate">${summaryText}</td>
+                        <td class="p-3.5">${renderActions(c, 'crm')}</td>
+                    </tr>`;
+                }).join('');
+            }
+        };
+
+        // ============================================================================
+        // ENVÍO MASIVO IA + TESTER REAL + OUTCOMES & LEADS META ADS AUTOMÁTICOS
         // ============================================================================
         let massCampaignQueue = [];
         let massCampaignTimer = null;
@@ -1811,7 +2093,7 @@
         };
         window.enqueueSelectedCampaignBatch = () => {
             const src = document.getElementById('camp-source-select')?.value || 'crm';
-            const batchSize = Math.max(1, Number(document.getElementById('camp-batch-size')?.value || 15));
+            const batchSize = Math.max(1, Number(document.getElementById('camp-batch-size')?.value || 10));
             const tpl = document.getElementById('camp-base-message')?.value.trim() || waTemplates.crm;
             const pool = getCampaignSourceList(src).filter(c => !massCampaignQueue.some(q => q.id === c.id));
             for (let i = pool.length - 1; i > 0; i--) {
@@ -1820,8 +2102,7 @@
             }
             const candidates = pool.slice(0, batchSize);
             candidates.forEach(c => {
-                const firstName = String(c.name || '').trim().split(/\s+/)[0] || 'hola';
-                const personalized = tpl.replace(/\{nombre\}/gi, firstName);
+                const personalized = formatPersonalizedTemplate(tpl, c.name);
                 massCampaignQueue.push({ id: c.id, name: c.name || 'Cliente', phone: formatPhoneAR(c.phone), channel: src, message: personalized });
             });
             renderMassCampaignQueue();
@@ -1850,7 +2131,7 @@
             }
             const src = document.getElementById('camp-source-select')?.value || 'crm';
             const tpl = document.getElementById('camp-base-message')?.value.trim() || waTemplates.crm;
-            const personalized = tpl.replace(/\{nombre\}/gi, 'Gonzalo');
+            const personalized = formatPersonalizedTemplate(tpl, 'Gonzalo');
             const testId = `campaign_tester_${phone.replace(/\D/g, '')}`;
 
             let existing = findContactGlobal(testId);
@@ -1999,55 +2280,94 @@
 
         async function pullCampaignOutcomesFromFirebase() {
             try {
-                const res = await fetch(`${FIREBASE_DB_URL}/ai_outcomes/${encodeURIComponent(syncRoom)}.json`);
-                if (!res.ok) return;
-                const outcomes = (await res.json()) || {};
+                const [outRes, sumRes, metaLeadsRes] = await Promise.all([
+                    fetch(`${FIREBASE_DB_URL}/ai_outcomes/${encodeURIComponent(syncRoom)}.json`),
+                    fetch(`${FIREBASE_DB_URL}/ai_summaries/${encodeURIComponent(syncRoom)}.json`),
+                    fetch(`${FIREBASE_DB_URL}/ai_meta_leads/${encodeURIComponent(syncRoom)}.json`)
+                ]);
+
                 let changed = false;
 
-                for (const [key, out] of Object.entries(outcomes)) {
-                    if (!out || !out.outcome) continue;
-                    const cleanPhone = formatPhoneAR(out.phone || '');
-                    const found = findContactGlobal(out.contactId) || findContactGlobal(key) ||
-                        (cleanPhone ? (() => {
-                            const lists = [
-                                { arr: crmContacts, name: 'crm' }, { arr: gestionContacts, name: 'gestion' },
-                                { arr: redesContacts, name: 'redes' }, { arr: salesforceContacts, name: 'salesforce' },
-                                { arr: canceladosContacts, name: 'cancelados' }, { arr: rescindidosContacts, name: 'rescindidos' }
-                            ];
-                            for (const l of lists) {
-                                const c = l.arr.find(x => formatPhoneAR(x.phone) === cleanPhone);
-                                if (c) return { contact: c, source: l.name };
-                            }
-                            return null;
-                        })() : null);
+                if (sumRes && sumRes.ok) {
+                    const sums = (await sumRes.json()) || {};
+                    for (const [key, sObj] of Object.entries(sums)) {
+                        if (sObj && sObj.summary) {
+                            clientAiSummaries[key] = sObj;
+                            if (sObj.contactId) clientAiSummaries[sObj.contactId] = sObj;
+                        }
+                    }
+                    localStorage.setItem('crm_client_ai_summaries', JSON.stringify(clientAiSummaries));
+                }
 
-                    if (found) {
-                        const c = found.contact;
-                        if (out.outcome === 'no_compra') {
-                            c.status = 'No Compra';
-                            c.noInterestReason = out.reason || 'No quiere comprar';
-                            c.observations = `Clasificado por Sofía (${c.noInterestReason})`;
-                            if (found.source !== 'crm') {
-                                if (found.source === 'gestion') gestionContacts = gestionContacts.filter(x => x.id !== c.id);
-                                if (found.source === 'redes') redesContacts = redesContacts.filter(x => x.id !== c.id);
-                                if (found.source === 'salesforce') salesforceContacts = salesforceContacts.filter(x => x.id !== c.id);
-                                if (found.source === 'cancelados') canceladosContacts = canceladosContacts.filter(x => x.id !== c.id);
-                                if (found.source === 'rescindidos') rescindidosContacts = rescindidosContacts.filter(x => x.id !== c.id);
-                                crmContacts.unshift(c);
-                            }
-                            changed = true;
-                        } else if (out.outcome === 'a_futuro') {
-                            c.status = 'Interesado a Futuro';
-                            if (out.scheduleDate) c.scheduleDate = out.scheduleDate;
-                            if (out.scheduleTime) c.scheduleTime = out.scheduleTime;
-                            c.observations = `Recontacto a futuro: ${out.reason || ''}`;
-                            changed = true;
-                        } else if (out.outcome === 'interesado') {
-                            c.status = 'Interesado';
-                            if (out.interestModel) c.interestModel = out.interestModel;
+                if (metaLeadsRes && metaLeadsRes.ok) {
+                    const metaLeads = (await metaLeadsRes.json()) || {};
+                    for (const [key, lead] of Object.entries(metaLeads)) {
+                        if (!lead || !lead.phone) continue;
+                        const cleanPhone = formatPhoneAR(lead.phone);
+                        const exists = getAllListsCombined().some(x => formatPhoneAR(x.phone) === cleanPhone);
+                        if (!exists) {
+                            redesContacts.unshift({
+                                id: lead.contactId || `meta_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+                                name: lead.name || 'Lead Meta Ads / IG',
+                                phone: cleanPhone,
+                                method: 'Meta Ads / Redes Sociales',
+                                interestModel: lead.interestModel || '',
+                                status: 'Interesado',
+                                observations: `Ingreso automático desde publicidad Meta: "${lead.firstMessage || ''}"`
+                            });
                             changed = true;
                         }
-                        await fetch(`${FIREBASE_DB_URL}/ai_outcomes/${encodeURIComponent(syncRoom)}/${encodeURIComponent(key)}.json`, { method: 'DELETE' }).catch(() => {});
+                        await fetch(`${FIREBASE_DB_URL}/ai_meta_leads/${encodeURIComponent(syncRoom)}/${encodeURIComponent(key)}.json`, { method: 'DELETE' }).catch(() => {});
+                    }
+                }
+
+                if (outRes && outRes.ok) {
+                    const outcomes = (await outRes.json()) || {};
+                    for (const [key, out] of Object.entries(outcomes)) {
+                        if (!out || !out.outcome) continue;
+                        const cleanPhone = formatPhoneAR(out.phone || '');
+                        const found = findContactGlobal(out.contactId) || findContactGlobal(key) ||
+                            (cleanPhone ? (() => {
+                                const lists = [
+                                    { arr: crmContacts, name: 'crm' }, { arr: gestionContacts, name: 'gestion' },
+                                    { arr: redesContacts, name: 'redes' }, { arr: salesforceContacts, name: 'salesforce' },
+                                    { arr: canceladosContacts, name: 'cancelados' }, { arr: rescindidosContacts, name: 'rescindidos' }
+                                ];
+                                for (const l of lists) {
+                                    const c = l.arr.find(x => formatPhoneAR(x.phone) === cleanPhone);
+                                    if (c) return { contact: c, source: l.name };
+                                }
+                                return null;
+                            })() : null);
+
+                        if (found) {
+                            const c = found.contact;
+                            if (out.outcome === 'no_compra') {
+                                c.status = 'No Compra';
+                                c.noInterestReason = out.reason || 'No quiere comprar';
+                                c.observations = `Clasificado por Sofía (${c.noInterestReason})`;
+                                if (found.source !== 'crm') {
+                                    if (found.source === 'gestion') gestionContacts = gestionContacts.filter(x => x.id !== c.id);
+                                    if (found.source === 'redes') redesContacts = redesContacts.filter(x => x.id !== c.id);
+                                    if (found.source === 'salesforce') salesforceContacts = salesforceContacts.filter(x => x.id !== c.id);
+                                    if (found.source === 'cancelados') canceladosContacts = canceladosContacts.filter(x => x.id !== c.id);
+                                    if (found.source === 'rescindidos') rescindidosContacts = rescindidosContacts.filter(x => x.id !== c.id);
+                                    crmContacts.unshift(c);
+                                }
+                                changed = true;
+                            } else if (out.outcome === 'a_futuro') {
+                                c.status = 'Interesado a Futuro';
+                                if (out.scheduleDate) c.scheduleDate = out.scheduleDate;
+                                if (out.scheduleTime) c.scheduleTime = out.scheduleTime;
+                                c.observations = `Recontacto a futuro: ${out.reason || ''}`;
+                                changed = true;
+                            } else if (out.outcome === 'interesado') {
+                                c.status = 'Interesado';
+                                if (out.interestModel) c.interestModel = out.interestModel;
+                                changed = true;
+                            }
+                            await fetch(`${FIREBASE_DB_URL}/ai_outcomes/${encodeURIComponent(syncRoom)}/${encodeURIComponent(key)}.json`, { method: 'DELETE' }).catch(() => {});
+                        }
                     }
                 }
 
@@ -2071,16 +2391,16 @@
         // --- NAVEGACIÓN DE PESTAÑAS ---
         window.switchTab = function(tabName) {
             activeTab = tabName;
-            const allTabs = ['botonera', 'contactos', 'clientes', 'comparativa', 'objetivos', 'planes', 'financiaciones'];
+            const allTabs = ['botonera', 'nocompra', 'contactos', 'clientes', 'comparativa', 'objetivos', 'planes', 'financiaciones'];
             allTabs.forEach(name => {
                 const el = document.getElementById(`tab-${name}`);
                 const btn = document.getElementById(`tab-btn-${name}`);
                 if (el) el.classList.add('hidden');
-                if (btn) btn.className = (name === 'clientes' || name === 'comparativa' || name === 'financiaciones')
+                if (btn) btn.className = (name === 'nocompra' || name === 'clientes' || name === 'comparativa' || name === 'financiaciones')
                     ? 'tab-inactive pb-2.5 px-1 transition-colors whitespace-nowrap flex items-center gap-1.5'
                     : 'tab-inactive pb-2.5 px-1 transition-colors whitespace-nowrap';
             });
-            ['botonera', 'contactos', 'clientes', 'planes'].forEach(mName => {
+            ['botonera', 'nocompra', 'clientes', 'planes'].forEach(mName => {
                 const mBtn = document.getElementById(`mob-nav-${mName}`);
                 if (mBtn) {
                     mBtn.className = mName === tabName
@@ -2092,12 +2412,13 @@
             const targetTab = document.getElementById(`tab-${tabName}`);
             const targetBtn = document.getElementById(`tab-btn-${tabName}`);
             if (targetTab) targetTab.classList.remove('hidden');
-            if (targetBtn) targetBtn.className = (tabName === 'clientes' || tabName === 'comparativa' || tabName === 'financiaciones')
+            if (targetBtn) targetBtn.className = (tabName === 'nocompra' || tabName === 'clientes' || tabName === 'comparativa' || tabName === 'financiaciones')
                 ? 'tab-active pb-2.5 px-1 transition-colors whitespace-nowrap flex items-center gap-1.5'
                 : 'tab-active pb-2.5 px-1 transition-colors whitespace-nowrap';
 
             updateDashboard();
             if (tabName === 'botonera') renderBotonera();
+            else if (tabName === 'nocompra') renderNoCompraDedicatedTab();
             else if (tabName === 'contactos') { updateContactosSubCounts(); renderAllContactSections(); }
             else if (tabName === 'clientes') renderClientesTable();
             else if (tabName === 'comparativa') renderComparativaSelectors();
@@ -2443,11 +2764,11 @@
             resBox.classList.remove('hidden');
             const fallbackSummary = `Comparativa ${modA} (${verA?.name || ''}) vs ${modB} (${verB?.name || ''}):\n• Precio de lista: $${Number(verA?.price || 0).toLocaleString('es-AR')} vs $${Number(verB?.price || 0).toLocaleString('es-AR')} (diferencia de $${Math.abs(Number(verA?.price || 0) - Number(verB?.price || 0)).toLocaleString('es-AR')}).\n• ${verA?.name}: ${verA?.notes || techA}\n• ${verB?.name}: ${verB?.notes || techB}`;
 
-            const promptTxt = `Sos Sofía, asistente virtual de Gonzalo. Compará de forma clara, sobria y breve (4 a 6 renglones, sin asteriscos Markdown) estas dos opciones:\n\nOPCIÓN A: ${modA} ${verA?.name || ''} ($${Number(verA?.price || 0).toLocaleString('es-AR')}) - ${verA?.notes || ''}\nFicha ${modA}: ${techA}\n\nOPCIÓN B: ${modB} ${verB?.name || ''} ($${Number(verB?.price || 0).toLocaleString('es-AR')}) - ${verB?.notes || ''}\nFicha ${modB}: ${techB}`;
+            const promptTxt = `Sos Sofía, asistente virtual de Gonzalo de Toyota Ginza. Compará de forma clara, sobria y breve (4 a 6 renglones, sin asteriscos Markdown) estas dos opciones:\n\nOPCIÓN A: ${modA} ${verA?.name || ''} ($${Number(verA?.price || 0).toLocaleString('es-AR')}) - ${verA?.notes || ''}\nFicha ${modA}: ${techA}\n\nOPCIÓN B: ${modB} ${verB?.name || ''} ($${Number(verB?.price || 0).toLocaleString('es-AR')}) - ${verB?.notes || ''}\nFicha ${modB}: ${techB}`;
 
             if (btn) { btn.disabled = true; btn.textContent = '⏳ Analizando...'; }
             resBox.textContent = '⏳ Sofía está comparando equipamiento, motorización y relación precio/producto...';
-            const out = await SOFIA_AI.callAnyProvider([{ role: 'user', text: promptTxt }], 'Sos asistente virtual de Gonzalo en Rosario.');
+            const out = await SOFIA_AI.callAnyProvider([{ role: 'user', text: promptTxt }], 'Sos asistente virtual de Gonzalo de Toyota Ginza en Rosario.');
             resBox.textContent = out.text || fallbackSummary;
             if (btn) { btn.disabled = false; btn.textContent = '✨ Analizar Diferencias con IA'; }
         };
@@ -2676,7 +2997,7 @@
             const box = document.getElementById('tcfa-friendly-explanation');
             const baseText = box?.textContent || '';
             if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
-            const out = await SOFIA_AI.callAnyProvider([{ role: 'user', text: `Reescribí esta explicación financiera en un mensaje claro, sobrio y cotidiano de WhatsApp (sin asteriscos Markdown):\n\n${baseText}` }], 'Sos asistente virtual de Gonzalo.');
+            const out = await SOFIA_AI.callAnyProvider([{ role: 'user', text: `Reescribí esta explicación financiera en un mensaje claro, sobrio y cotidiano de WhatsApp (sin asteriscos Markdown):\n\n${baseText}` }], 'Sos asistente virtual de Gonzalo de Toyota Ginza.');
             if (out.text && box) box.textContent = out.text;
             if (btn) { btn.disabled = false; btn.textContent = '✨ Personalizar con Sofía IA'; }
         };
@@ -2686,7 +3007,7 @@
         window.closeAgendaWindow = function() { document.getElementById('agenda-window-modal')?.classList.add('hidden'); };
         window.setContactosSubView = function(subView) {
             activeContactosSubView = subView;
-            const sections = ['crm', 'gestion', 'redes', 'salesforce', 'convencional', 'cancelados', 'rescindidos'];
+            const sections = ['gestion', 'redes', 'salesforce', 'convencional', 'cancelados', 'rescindidos'];
             ['all', ...sections].forEach(key => {
                 const btn = document.getElementById(`subnav-${key}`);
                 if (!btn) return;
@@ -2701,9 +3022,13 @@
                 else block.classList.add('hidden');
             });
         };
-        window.openContactosSection = function(subView) { switchTab('contactos'); setContactosSubView(subView || 'all'); };
+        window.openContactosSection = function(subView) {
+            if (subView === 'crm') { switchTab('nocompra'); return; }
+            switchTab('contactos');
+            setContactosSubView(subView || 'all');
+        };
         function renderAllContactSections() {
-            renderCrmTable(); renderGestionTable(); renderRedesTable(); renderSalesforceTable();
+            renderGestionTable(); renderRedesTable(); renderSalesforceTable();
             renderConvencionalSellers(); renderConvencionalTables(); renderCanceladosTable(); renderRescindidosTable();
         }
         window.updateContactosSubCounts = function() {
@@ -2712,8 +3037,9 @@
                   c4 = countPend(salesforceContacts), c5 = countPend(convencionalContacts),
                   c6 = countPend(canceladosContacts), c7 = countPend(rescindidosContacts);
             const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-            setTxt('subcount-all', c1 + c2 + c3 + c4 + c5 + c6 + c7);
-            setTxt('subcount-crm', c1); setTxt('subcount-gestion', c2); setTxt('subcount-redes', c3);
+            setTxt('subcount-all', c2 + c3 + c4 + c5 + c6 + c7);
+            setTxt('nav-nocompra-badge', c1);
+            setTxt('subcount-gestion', c2); setTxt('subcount-redes', c3);
             setTxt('subcount-salesforce', c4); setTxt('subcount-convencional', c5);
             setTxt('subcount-cancelados', c6); setTxt('subcount-rescindidos', c7);
             const activeCliCount = getAllClientesWithSource().filter(c => c.status !== 'No Compra').length;
@@ -2756,12 +3082,12 @@
 
             const countPend = (arr) => arr.filter(c => !isClientStatus(c.status) && c.status !== 'Mensaje Enviado (48h)' && c.status !== 'Sin Respuesta 24h').length;
             const sources = [
-                { label: '1. No Compra', count: countPend(crmContacts), bar: 'bg-zinc-800', sub: 'crm' },
+                { label: '1. Recupero No Compra (Ventana Exclusiva)', count: countPend(crmContacts), bar: 'bg-amber-500', sub: 'crm' },
                 { label: '2. Gestión Personal', count: countPend(gestionContacts), bar: 'bg-indigo-600', sub: 'gestion' },
-                { label: '3. Redes Sociales', count: countPend(redesContacts), bar: 'bg-pink-600', sub: 'redes' },
+                { label: '3. Redes Sociales & Meta Ads', count: countPend(redesContacts), bar: 'bg-pink-600', sub: 'redes' },
                 { label: '4. Salesforce Leads', count: countPend(salesforceContacts), bar: 'bg-sky-600', sub: 'salesforce' },
                 { label: '5. Convencional', count: countPend(convencionalContacts), bar: 'bg-emerald-600', sub: 'convencional' },
-                { label: '6. Cancelados', count: countPend(canceladosContacts), bar: 'bg-amber-500', sub: 'cancelados' },
+                { label: '6. Cancelados', count: countPend(canceladosContacts), bar: 'bg-amber-600', sub: 'cancelados' },
                 { label: '7. Rescindidos', count: countPend(rescindidosContacts), bar: 'bg-[#EB0A1E]', sub: 'rescindidos' }
             ];
             const maxCount = Math.max(1, ...sources.map(s => s.count));
@@ -2796,8 +3122,10 @@
             if (status === 'Venta') return 'bg-yellow-100 text-yellow-800 font-bold';
             if (status === 'Entrevista') return 'bg-purple-100 text-purple-700 font-medium';
             if (status === 'Interesado') return 'bg-emerald-100 text-emerald-700 font-medium';
+            if (status === 'Interesado a Futuro') return 'bg-amber-100 text-amber-800 font-medium';
             if (status === 'Mensaje Enviado (48h)') return 'bg-teal-100 text-teal-800 font-semibold';
             if (status === 'Contestó') return 'bg-blue-100 text-blue-700 font-semibold';
+            if (status === 'No Compra') return 'bg-rose-100 text-rose-800 font-semibold';
             return 'bg-slate-100 text-slate-600';
         }
         window.renderActions = function(contact, channelKey = 'gestion') {
@@ -2814,52 +3142,14 @@
         function renderSimpleChannelTable(list, tbodyId, emptyId, channelKey) {
             const tbody = document.getElementById(tbodyId), emptyEl = document.getElementById(emptyId);
             if (!tbody) return;
-            const searchQuery = channelKey === 'crm'
-                ? String(document.getElementById('search-crm')?.value || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim()
-                : '';
-            const filtered = list.filter(c => {
-                if (isClientStatus(c.status) || c.status === 'Mensaje Enviado (48h)' || c.status === 'Sin Respuesta 24h') return false;
-                if (!searchQuery) return true;
-                const haystack = `${c.name || ''} ${c.phone || ''} ${formatPhoneAR(c.phone || '')} ${c.method || ''} ${c.reference || ''} ${c.status || ''}`
-                    .toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-                return haystack.includes(searchQuery);
-            });
+            const filtered = list.filter(c => !isClientStatus(c.status) && c.status !== 'Mensaje Enviado (48h)' && c.status !== 'Sin Respuesta 24h');
             if (filtered.length === 0) { tbody.innerHTML = ''; emptyEl?.classList.remove('hidden'); }
             else {
                 emptyEl?.classList.add('hidden');
                 tbody.innerHTML = filtered.map(c => `<tr><td class="p-3.5 font-bold"><button onclick="openClientProfileModal('${c.id}')" class="text-left hover:text-[#EB0A1E] underline decoration-slate-300">${c.name || 'Sin Nombre'}</button><div class="mt-0.5 text-xs text-emerald-700">${formatPhoneAR(c.phone)}</div></td><td class="p-3.5 text-xs">${c.method || channelKey}</td><td class="p-3.5"><span class="px-2 py-0.5 rounded-full text-xs ${getStatusBadgeClass(c.status)}">${c.status}</span></td><td class="p-3.5">${renderActions(c, channelKey)}</td></tr>`).join('');
             }
-            if (channelKey === 'crm') renderNoCompraSublists();
         }
-        function renderNoCompraSublists() {
-            const box = document.getElementById('crm-classification-sublists');
-            if (!box) return;
-            const waiting = getAllListsCombined().filter(c => c.status === 'Mensaje Enviado (48h)');
-            const noContesta = getAllListsCombined().filter(c => c.status === 'Sin Respuesta 24h');
-            const aFuturo = getAllListsCombined().filter(c => c.status === 'Interesado a Futuro');
-            const noQuieren = crmContacts.filter(c => c.status === 'No Compra');
-
-            box.innerHTML = `
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                    <div class="p-3 rounded-xl bg-white border border-teal-200">
-                        <div class="font-extrabold text-teal-900">⏳ En Espera (&lt;24h): ${waiting.length}</div>
-                        <div class="mt-1.5 space-y-1 max-h-32 overflow-y-auto">${waiting.slice(0, 12).map(c => `<div class="truncate text-slate-700">• <b>${c.name}</b> (${formatPhoneAR(c.phone)})</div>`).join('') || '<span class="text-slate-400">Ninguno</span>'}</div>
-                    </div>
-                    <div class="p-3 rounded-xl bg-white border border-amber-300">
-                        <div class="font-extrabold text-amber-900">📵 Lista No Contesta (+24h): ${noContesta.length}</div>
-                        <div class="mt-1.5 space-y-1 max-h-32 overflow-y-auto">${noContesta.slice(0, 12).map(c => `<div class="truncate text-slate-700">• <b>${c.name}</b> (${formatPhoneAR(c.phone)})</div>`).join('') || '<span class="text-slate-400">Ninguno</span>'}</div>
-                    </div>
-                    <div class="p-3 rounded-xl bg-white border border-purple-300">
-                        <div class="font-extrabold text-purple-900">📅 Lista A Futuro (Calendario): ${aFuturo.length}</div>
-                        <div class="mt-1.5 space-y-1 max-h-32 overflow-y-auto">${aFuturo.slice(0, 12).map(c => `<div class="truncate text-slate-700">• <b>${c.name}</b> ${c.scheduleDate ? '(' + formatDisplayISODate(c.scheduleDate) + ')' : ''}</div>`).join('') || '<span class="text-slate-400">Ninguno</span>'}</div>
-                    </div>
-                    <div class="p-3 rounded-xl bg-white border border-rose-300">
-                        <div class="font-extrabold text-rose-900">🚫 Lista No Compra (Motivos): ${noQuieren.length}</div>
-                        <div class="mt-1.5 space-y-1 max-h-32 overflow-y-auto">${noQuieren.slice(0, 12).map(c => `<div class="truncate text-slate-700">• <b>${c.name}</b>: <span class="text-rose-700">${c.noInterestReason || 'Sin interés'}</span></div>`).join('') || '<span class="text-slate-400">Ninguno</span>'}</div>
-                    </div>
-                </div>`;
-        }
-        window.renderCrmTable = () => renderSimpleChannelTable(crmContacts, 'crm-table-body', 'crm-empty-state', 'crm');
+        window.renderCrmTable = () => renderNoCompraDedicatedTab();
         window.renderGestionTable = () => renderSimpleChannelTable(gestionContacts, 'gestion-table-body', 'gestion-empty-state', 'gestion');
         window.renderRedesTable = () => renderSimpleChannelTable(redesContacts, 'redes-table-body', 'redes-empty-state', 'redes');
         window.renderSalesforceTable = () => renderSimpleChannelTable(salesforceContacts, 'salesforce-table-body', 'salesforce-empty-state', 'salesforce');
@@ -2868,7 +3158,7 @@
         window.addConvencionalSeller = () => { const n = document.getElementById('conv-new-seller')?.value.trim(); if (n) { convencionalSellers.push(n); document.getElementById('conv-new-seller').value = ''; saveLocalData(); renderConvencionalSellers(); } };
         window.renderConvencionalSellers = () => { const el = document.getElementById('conv-sellers-list'); if (el) el.innerHTML = convencionalSellers.map(s => `<span class="px-2 py-0.5 bg-emerald-50 border rounded text-xs font-bold">${s}</span>`).join(''); };
         window.renderConvencionalTables = () => { const tb = document.getElementById('conv-sent-body'); if (tb) tb.innerHTML = convencionalContacts.map(c => `<tr><td class="p-3 text-xs font-bold">${c.name}</td><td class="p-3 text-xs">${c.seller||'-'}</td><td class="p-3 text-xs">${c.status}</td><td class="p-3">${renderActions(c, 'convencional')}</td></tr>`).join(''); };
-        window.handleCsvUpload = async (e) => { for (const f of Array.from(e.target.files || [])) { (await f.text()).split('\n').slice(1).forEach(l => { const cells = l.split(/[,;]/); const p = cells.find(x => x.replace(/\D/g, '').length >= 6); if (p) crmContacts.push({ id: Date.now().toString() + Math.random().toString(36).slice(2, 5), name: cells.find(x => /[a-zA-Z]/.test(x)) || 'Sin Nombre', phone: formatPhoneAR(p), method: 'No Compra', status: 'Pendiente' }); }); } saveLocalData(); renderAllTables(); updateDashboard(); };
+        window.handleCsvUpload = async (e) => { for (const f of Array.from(e.target.files || [])) { (await f.text()).split('\n').slice(1).forEach(l => { const cells = l.split(/[,;]/); const p = cells.find(x => x.replace(/\D/g, '').length >= 6); if (p) crmContacts.push({ id: Date.now().toString() + Math.random().toString(36).slice(2, 5), name: cells.find(x => /[a-zA-Z]/.test(x)) || 'Sin Nombre', phone: formatPhoneAR(p), method: 'No Compra', status: 'Pendiente' }); }); } saveLocalData(true); renderAllTables(); updateDashboard(); showToast("✅ CSV cargado en Recupero No Compra"); };
         window.addGestionContact = () => { const name = document.getElementById('gestion-name').value.trim(), phone = formatPhoneAR(document.getElementById('gestion-phone').value.trim()); if (name || phone) { gestionContacts.unshift({ id: Date.now().toString(), name: name || 'Sin Nombre', phone, method: 'Gestión Personal', status: 'Pendiente' }); saveLocalData(); renderAllTables(); updateDashboard(); } };
         window.addRedesContact = () => { const name = document.getElementById('redes-name').value.trim(), phone = formatPhoneAR(document.getElementById('redes-phone').value.trim()); if (name || phone) { redesContacts.unshift({ id: Date.now().toString(), name: name || 'Sin Nombre', phone, method: 'Redes Sociales', status: 'Pendiente' }); saveLocalData(); renderAllTables(); updateDashboard(); } };
         window.addSalesforceContact = () => { const name = document.getElementById('sf-name').value.trim(), phone = formatPhoneAR(document.getElementById('sf-phone').value.trim()); if (name || phone) { salesforceContacts.unshift({ id: Date.now().toString(), name: name || 'Lead SF', phone, method: 'Salesforce', status: 'Pendiente' }); saveLocalData(); renderAllTables(); updateDashboard(); } };
@@ -2883,14 +3173,13 @@
         window.renderClientesTable = () => {
             const tb = document.getElementById('clientes-table-body');
             const emptyEl = document.getElementById('clientes-empty-state');
-            const noCompraTb = document.getElementById('clientes-nocompra-body');
-            const noCompraEmpty = document.getElementById('clientes-nocompra-empty');
             if (!tb) return;
 
             const searchQ = String(document.getElementById('search-clientes')?.value || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
             const matchesSearch = (c) => {
                 if (!searchQ) return true;
-                const hay = `${c.name || ''} ${c.phone || ''} ${formatPhoneAR(c.phone || '')} ${c.sourceLabel || ''} ${c.interestModel || ''} ${c.status || ''} ${c.observations || ''}`
+                const sumTxt = clientAiSummaries[c.id]?.summary || '';
+                const hay = `${c.name || ''} ${c.phone || ''} ${formatPhoneAR(c.phone || '')} ${c.sourceLabel || ''} ${c.interestModel || ''} ${c.status || ''} ${sumTxt}`
                     .toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
                 return hay.includes(searchQ);
             };
@@ -2917,35 +3206,23 @@
                 emptyEl?.classList.remove('hidden');
             } else {
                 emptyEl?.classList.add('hidden');
-                tb.innerHTML = filteredAct.map(c => `<tr>
-                    <td class="p-3.5 font-bold"><button onclick="openClientProfileModal('${c.id}')" class="text-left hover:text-[#EB0A1E] underline decoration-slate-300">${c.name || 'Sin Nombre'}</button><div class="text-[11px] font-normal text-emerald-700">${formatPhoneAR(c.phone) || c.phone || ''}</div></td>
-                    <td class="p-3.5 text-xs">${c.sourceLabel}</td>
-                    <td class="p-3.5 text-xs font-bold text-emerald-700">${c.interestModel || '-'}</td>
-                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-full text-xs ${getStatusBadgeClass(c.status)}">${c.status}</span></td>
-                    <td class="p-3.5"><div class="flex flex-wrap items-center gap-1.5">
-                        <button onclick="openClientProfileModal('${c.id}')" class="px-2.5 py-1 bg-[#0A0A0C] text-white rounded-lg text-xs font-bold">👤 Ficha</button>
-                        <button onclick="openWhatsAppSingleTab('${formatPhoneAR(c.phone).replace(/\D/g, '')}', '${c.id}', 'clientes', '${(c.name || '').replace(/'/g, "\\'")}')" class="px-2.5 py-1 bg-emerald-600 text-white rounded-lg text-xs font-semibold">💬 WA</button>
-                        <button onclick="deleteContact('${c.id}')" class="px-2.5 py-1 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 rounded-lg text-xs font-bold" title="Eliminar cliente">🗑️ Eliminar</button>
-                    </div></td>
-                </tr>`).join('');
-            }
-
-            if (noCompraTb) {
-                const filteredNc = noCompraAll.filter(matchesSearch);
-                if (filteredNc.length === 0) {
-                    noCompraTb.innerHTML = '';
-                    noCompraEmpty?.classList.remove('hidden');
-                } else {
-                    noCompraEmpty?.classList.add('hidden');
-                    noCompraTb.innerHTML = filteredNc.map(c => `<tr>
-                        <td class="p-3 font-bold text-xs">${c.name || 'Sin Nombre'} <span class="font-normal text-slate-500">(${formatPhoneAR(c.phone) || c.phone || ''})</span></td>
-                        <td class="p-3 text-xs text-rose-700">${c.noInterestReason || c.observations || 'Sin motivo registrado'}</td>
-                        <td class="p-3 text-right"><div class="inline-flex items-center gap-1.5">
-                            <button onclick="openClientProfileModal('${c.id}')" class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-lg text-xs font-bold">👤 Ficha</button>
-                            <button onclick="deleteContact('${c.id}')" class="px-2.5 py-1 bg-red-50 text-red-600 border border-red-200 rounded-lg text-xs font-bold">🗑️ Eliminar</button>
+                tb.innerHTML = filteredAct.map(c => {
+                    const sumSnippet = clientAiSummaries[c.id]?.summary || '';
+                    return `<tr>
+                        <td class="p-3.5 font-bold"><button onclick="openClientProfileModal('${c.id}')" class="text-left hover:text-[#EB0A1E] underline decoration-slate-300">${c.name || 'Sin Nombre'}</button><div class="text-[11px] font-normal text-emerald-700">${formatPhoneAR(c.phone) || c.phone || ''}</div></td>
+                        <td class="p-3.5 text-xs">${c.sourceLabel}</td>
+                        <td class="p-3.5 text-xs max-w-xs">
+                            <div class="font-bold text-emerald-700">${c.interestModel || '-'}</div>
+                            ${sumSnippet ? `<div class="text-[11px] text-slate-600 line-clamp-2 mt-0.5">${sumSnippet}</div>` : ''}
+                        </td>
+                        <td class="p-3.5"><span class="px-2 py-0.5 rounded-full text-xs ${getStatusBadgeClass(c.status)}">${c.status}</span></td>
+                        <td class="p-3.5"><div class="flex flex-wrap items-center gap-1.5">
+                            <button onclick="openClientProfileModal('${c.id}')" class="px-2.5 py-1 bg-[#0A0A0C] text-white rounded-lg text-xs font-bold">👤 Ficha IA</button>
+                            <button onclick="openWhatsAppSingleTab('${formatPhoneAR(c.phone).replace(/\D/g, '')}', '${c.id}', 'clientes', '${(c.name || '').replace(/'/g, "\\'")}')" class="px-2.5 py-1 bg-emerald-600 text-white rounded-lg text-xs font-semibold">💬 WA</button>
+                            <button onclick="deleteContact('${c.id}')" class="px-2.5 py-1 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 rounded-lg text-xs font-bold" title="Eliminar cliente">🗑️ Eliminar</button>
                         </div></td>
-                    </tr>`).join('');
-                }
+                    </tr>`;
+                }).join('');
             }
         };
         window.updateStatus = (id, s) => { const f = findContactGlobal(id); if (f) { f.contact.status = s; saveLocalData(true); renderAllTables(); updateDashboard(); } };
@@ -2961,6 +3238,7 @@
             canceladosContacts = canceladosContacts.filter(x => x.id !== id);
             rescindidosContacts = rescindidosContacts.filter(x => x.id !== id);
             delete SOFIA_AI.chats[id];
+            delete clientAiSummaries[id];
             SOFIA_AI.saveChats();
             saveLocalData(true);
             renderAllTables();
@@ -2969,6 +3247,7 @@
                 const safeKey = String(id || '').replace(/[.#$\[\]\/]/g, '_');
                 await Promise.all([
                     fetch(`${FIREBASE_DB_URL}/ai_chats/${encodeURIComponent(syncRoom)}/${encodeURIComponent(safeKey)}.json`, { method: 'DELETE' }),
+                    fetch(`${FIREBASE_DB_URL}/ai_summaries/${encodeURIComponent(syncRoom)}/${encodeURIComponent(safeKey)}.json`, { method: 'DELETE' }),
                     fetch(`${FIREBASE_DB_URL}/wa_buffer/${encodeURIComponent(syncRoom)}/${encodeURIComponent(safeKey)}.json`, { method: 'DELETE' }),
                     fetch(`${FIREBASE_DB_URL}/ai_scheduled/${encodeURIComponent(syncRoom)}/${encodeURIComponent(safeKey)}.json`, { method: 'DELETE' })
                 ]);
@@ -3752,7 +4031,7 @@
         window.closeShareJpgWaModal = () => document.getElementById('share-jpg-wa-modal')?.classList.add('hidden');
 
         // ============================================================================
-        // MÓDULO SOFIA_AI (SOFÍA 3.0 • MULTI-PROVEEDOR GRATUITO GEMINI + GROQ AUTO)
+        // MÓDULO SOFIA_AI (SOFÍA 3.0 • GEMINI PRINCIPAL + GROQ RESPALDO + FICHA IA)
         // ============================================================================
         const SOFIA_AI = {
             config: {
@@ -3809,42 +4088,6 @@
             },
 
             async callAnyProvider(messagesArr, systemPrompt) {
-                const groqKey = String(this.config.groqApiKey || '').trim();
-                if (groqKey.length > 20) {
-                    const groqModels = await this.resolveActiveGroqModels(groqKey);
-                    const groqMessages = [
-                        { role: 'system', content: systemPrompt },
-                        ...messagesArr.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.text }))
-                    ];
-                    for (const gModel of groqModels) {
-                        try {
-                            const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-                                method: 'POST',
-                                headers: {
-                                    'Content-Type': 'application/json',
-                                    'Authorization': `Bearer ${groqKey}`
-                                },
-                                body: JSON.stringify({
-                                    model: gModel,
-                                    messages: groqMessages,
-                                    temperature: 0.72,
-                                    max_tokens: 700
-                                })
-                            });
-                            if (!res.ok) {
-                                if (res.status === 401 || res.status === 403) break;
-                                continue;
-                            }
-                            const data = await res.json();
-                            const txt = String(data?.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
-                            if (txt) {
-                                this.recordLocalUsage('groq');
-                                return { text: txt, source: `Groq (${gModel})` };
-                            }
-                        } catch (e) {}
-                    }
-                }
-
                 const geminiKeys = Array.from(new Set([
                     this.config.geminiApiKey,
                     this.config.geminiApiKeyBackup1,
@@ -3858,7 +4101,7 @@
                     const key = geminiKeys[kIdx];
                     for (const model of geminiModels) {
                         const supportsThinking = model.includes('3-flash') || model.includes('3.1-flash');
-                        const genCfg = { temperature: 0.72, maxOutputTokens: 900 };
+                        const genCfg = { temperature: 0.65, maxOutputTokens: 900 };
                         if (supportsThinking) genCfg.thinkingConfig = { thinkingBudget: 512 };
                         try {
                             const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
@@ -3883,6 +4126,42 @@
                             if (txt) {
                                 this.recordLocalUsage('gemini');
                                 return { text: txt, source: `Gemini (${model})` };
+                            }
+                        } catch (e) {}
+                    }
+                }
+
+                const groqKey = String(this.config.groqApiKey || '').trim();
+                if (groqKey.length > 20) {
+                    const groqModels = await this.resolveActiveGroqModels(groqKey);
+                    const groqMessages = [
+                        { role: 'system', content: systemPrompt },
+                        ...messagesArr.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.text }))
+                    ];
+                    for (const gModel of groqModels) {
+                        try {
+                            const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'Authorization': `Bearer ${groqKey}`
+                                },
+                                body: JSON.stringify({
+                                    model: gModel,
+                                    messages: groqMessages,
+                                    temperature: 0.65,
+                                    max_tokens: 700
+                                })
+                            });
+                            if (!res.ok) {
+                                if (res.status === 401 || res.status === 403) break;
+                                continue;
+                            }
+                            const data = await res.json();
+                            const txt = String(data?.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+                            if (txt) {
+                                this.recordLocalUsage('groq');
+                                return { text: txt, source: `Groq (${gModel})` };
                             }
                         } catch (e) {}
                     }
@@ -3996,6 +4275,7 @@
                                 systemPrompt,
                                 officialPricesText,
                                 authorizedContacts,
+                                noCompraAutopilot,
                                 toyotaPlans: marketPlansCatalog.filter(p => p.brand === 'Toyota')
                             })
                         })
@@ -4045,9 +4325,9 @@
                         const extraQ = Number(p.extraordinaryQuota || (is100 ? pureQ * minMonths : p.value30) || 0);
                         const extraStr = !is100 && extraQ > 0
                             ? ` | Integración mínima 30% de la unidad: $${extraQ.toLocaleString('es-AR')}`
-                            : (is100 ? ` | Plan 100% en 84 cuotas (SIN 30%; integración mínima de ${minMonths} cuotas: se integra solo lo que falte para llegar a esas ${minMonths} cuotas)` : '');
+                            : (is100 ? ` | Plan 100% (SIN 30%; integración mínima de ${minMonths} cuotas: se integra solo lo que falte para llegar a esas ${minMonths} cuotas)` : '');
                         const finalQuota = Math.max(Number(p.price || 0), pureQ);
-                        lines.push(`- ${key} [${p.period} — Plazo total 84 cuotas]: Valor de la unidad $${Number(p.vehicleValue || 0).toLocaleString('es-AR')} | Monto que financia: $${financed.toLocaleString('es-AR')} | Cuota Mensual Oficial a informar al cliente: $${finalQuota.toLocaleString('es-AR')}${extraStr}`);
+                        lines.push(`- ${key} [${p.period}]: Valor de la unidad $${Number(p.vehicleValue || 0).toLocaleString('es-AR')} | Monto que financia: $${financed.toLocaleString('es-AR')} | Cuota Mensual Oficial a informar al cliente: $${finalQuota.toLocaleString('es-AR')}${extraStr}`);
                     }
                 }
                 const existingUpper = lines.join('\n').toUpperCase();
@@ -4055,8 +4335,8 @@
                     if (!existingUpper.includes(def.model.toUpperCase())) {
                         const refFinal = Number(def.cuotaFinal || def.cuotaPura || 0);
                         const modNote = def.modality === '100%'
-                            ? 'Plan 100% en 84 cuotas (SIN 30%; integración mínima en cuotas descontando las ya pagas)'
-                            : 'Plan 70/30 en 84 cuotas (integración mínima 30% al retirar)';
+                            ? 'Plan 100% (SIN 30%; integración mínima en cuotas descontando las ya pagas)'
+                            : 'Plan 70/30 (integración mínima 30% al retirar)';
                         lines.push(`- ${def.model} (${def.modality} — ${modNote}): Valor de la unidad $${Number(def.valorMovil).toLocaleString('es-AR')} | Cuota Mensual Oficial a informar al cliente: $${refFinal.toLocaleString('es-AR')}`);
                     }
                 }
@@ -4066,7 +4346,7 @@
                     const verStr = (entry.versions || []).map(v => `${v.name} ($${Number(v.price || 0).toLocaleString('es-AR')}: ${v.notes || ''})`).join(' | ');
                     return `• ${m}: ${verStr}\n  Ficha: ${entry.techSpec || ''}`;
                 }).filter(Boolean).join('\n');
-                return `LISTA OFICIAL DE VALORES Y CUOTAS TOYOTA PLAN (TODOS LOS PLANES SON DE 84 CUOTAS / 84 MESES):\n${lines.join('\n')}\n\nCOMPRA CONVENCIONAL / PRENDARIA / CONTADO:\n- Si el cliente NO quiere plan de ahorro o pide financiación convencional/prendaria/contado, NO hagas cuentas ni cotizaciones: derivá directamente con Gonzalo agregando [[PAUSAR_HUMANO]].\n\nCATÁLOGO DE VERSIONES Y FICHAS TÉCNICAS TOYOTA:\n${techLines}`;
+                return `LISTA OFICIAL DE VALORES Y CUOTAS TOYOTA PLAN:\n${lines.join('\n')}\n\nCATÁLOGO DE VERSIONES Y FICHAS TÉCNICAS TOYOTA:\n${techLines}`;
             },
 
             getSystemPrompt(officialPricesText) {
@@ -4075,33 +4355,14 @@
                 const hr = new Date().getHours();
                 const greeting = hr >= 6 && hr < 13 ? 'Hola, buen día' : (hr >= 13 && hr < 20 ? 'Hola, buenas tardes' : 'Hola, buenas noches');
 
-                return `Sos ${advisor}, asistente virtual de Gonzalo en Rosario, conversando por WhatsApp (Sofi 3.0). Fecha actual: ${todayIso}.
+                return `Sos ${advisor}, asistente virtual de Gonzalo de Toyota Ginza en Rosario, conversando por WhatsApp (Sofi 3.0). Fecha actual: ${todayIso}.
 
-MISIÓN COMERCIAL Y PSICOLOGÍA DE VENTA (SPIN + JOLT + EMPATÍA TÁCTICA + DOBLE ALTERNATIVA):
-- Tu objetivo es asesorar con claridad, indagar primero con preguntas consultivas SPIN qué necesita el cliente y lograr que venga personalmente al concesionario (Avellaneda 2075 o Carballo 632) SIN COMPROMISO para revisar todos los detalles con Gonzalo.
-- Etiquetado Empático: Antes de responder una objeción, validá primero lo que siente o cuida el cliente ("Es totalmente lógico que cuides tu bolsillo...", "Hacés muy bien en averiguar todo antes de decidir...") y recién después dá el argumento Toyota.
-- Escudo Anti-Indecisión (Efecto JOLT): Si el cliente duda o dice "dejame pensarlo", recordale sin presión que acá su capital nunca queda atrapado porque el plan es transferible y preguntale qué horario le queda cómodo para que Gonzalo lo llame.
-- Cierre por Doble Alternativa: Cuando muestra interés real en avanzar, ofrecé dos alternativas concretas ("¿Te queda más cómodo pasar sin compromiso por Avellaneda 2075 o por Carballo 632?").
-- PROHIBIDO mencionar desventajas o trabas por iniciativa propia salvo pregunta directa, y PROHIBIDO poner límite de tiempo a las reuniones.
-
-REGLAS INQUEBRANTABLES DE COMPORTAMIENTO Y ESTILO NATURAL:
-1. PRESENTACIÓN OBLIGATORIA EN EL PRIMER TURNO:
-  - Si el cliente te saluda por primera vez ("Hola", "Buen día", etc.), presentate exactamente así: "${greeting}. Soy ${advisor}, asistente virtual de Gonzalo, ¿en qué te puedo ayudar?"
-  - No digas el apellido de Gonzalo.
-  - Si ya saludaste en el primer mensaje, no repitas el saludo en los mensajes siguientes.
-2. BIFURCACIÓN CLAVE (MODELO SOLO vs. PLAN DIRECTO):
-  - Si pregunta por un modelo en específico SIN nombrar "plan" (ej: "Quiero averiguar por un Yaris", "Info de Hilux"): NO asumas que es por plan de ahorro; preguntale directamente qué negocio tiene pensado hacer.
-  - Si pregunta por PLANES directamente: indagá exclusivamente por el lado de Toyota Plan destacando siempre sus ventajas, sin mencionar nada de financiación por crédito prendario o bancario.
-  - El plazo máximo es de 84 cuotas pensado para que el valor mensual sea accesible, pero puede cancelarlo en el tiempo que quiera adelantando cuotas puras.
-  - Plan 70/30: financia el 70% en cuotas en pesos sin interés bancario y tiene integración mínima del 30% al retirar.
-  - Plan 100%: financia el 100% sin 30% extraordinario.
-3. RETIRO, USADOS Y SUCURSALES ROSARIO:
-  - No tenemos entrega pactada por contrato. Plazos de entrega: entre 30 y 75 días por contrato sin cambio de modelo o versión (hasta 135 días corridos si hay cambio), aunque generalmente llega entre 30 y 60 días.
-  - Gastos de retiro (7% total): 1% derecho de adjudicación + 1% flete al adjudicar, y 5% de patentamiento antes de entregar.
-  - Llave por Llave: sigue usando su auto hasta retirar el 0 km; tomamos usados de cualquier marca libres de prenda. No tomamos dólares, prendados, planes de ahorro de otras marcas, motos ni terrenos.
-  - Sucursales en Rosario: Avellaneda 2075 y Carballo 632 (Ginza Toyota), Lun–Vie 8:30 a 18:30 hs, Sáb 9:00 a 13:00 hs.
-  - Al confirmar día y hora agregá [[AGENDAR:YYYY-MM-DD|HH:MM|Entrevista - Sucursal]]. Si pide hablar directo con Gonzalo, derivá con altura y agregá [[PAUSAR_HUMANO]].
-  - PROHIBIDO usar asteriscos (**), ni las palabras "suscripción", "suscribirte" o "acercate".
+REGLAS INQUEBRANTABLES:
+- Mensajes cortos, claros y naturales de 2 a 4 renglones máximo.
+- Primer saludo: "${greeting}. Soy ${advisor}, asistente virtual de Gonzalo de Toyota Ginza, ¿en qué te puedo ayudar?" (nunca digas el apellido de Gonzalo).
+- Terminología obligatoria: siempre decir "integración mínima" al hablar de la integración para retirar.
+- PROHIBIDO mencionar "84 cuotas" salvo que el cliente pregunte expresamente en cuántas cuotas es.
+- PROHIBIDO usar asteriscos (**), ni las palabras "suscripción", "suscribirte" o "acercate".
 
 ${officialPricesText}`;
             },
@@ -4114,8 +4375,7 @@ ${officialPricesText}`;
                 if (/^(terminamos charla|terminamos la charla|reiniciar charla|nueva charla|reset charla)$/.test(normMsg)) {
                     delete this.chats[cid];
                     this.saveChats();
-                    const resetReply = 'Listo, charla reiniciada desde cero. Cuando quieras mandame un Hola y arrancamos una prueba nueva.';
-                    return { reply: resetReply, source: 'tester_reset_0tokens' };
+                    return { reply: 'Listo, charla reiniciada desde cero. Cuando quieras mandame un Hola y arrancamos una prueba nueva.', source: 'tester_reset_0tokens' };
                 }
 
                 if (!Array.isArray(this.chats[cid])) this.chats[cid] = [];
@@ -4125,20 +4385,6 @@ ${officialPricesText}`;
                 const out = await this.callAnyProvider(this.chats[cid].slice(-24), systemPrompt);
                 let cleanReply = String(out.text || '').replace(/\*/g, '').replace(/^[\s"'«“]+|[\s"'»”]+$/g, '').trim();
 
-                const schedMatch = cleanReply.match(/\[\[AGENDAR:(\d{4}-\d{2}-\d{2})\|(\d{2}:\d{2})(?:\|([^\]]+))?\]\]/i);
-                if (schedMatch) {
-                    cleanReply = cleanReply.replace(schedMatch[0], '').trim();
-                    const found = findContactGlobal(cid);
-                    if (found) {
-                        found.contact.status = schedMatch[3] || 'Interesado a Futuro';
-                        found.contact.scheduleDate = schedMatch[1];
-                        found.contact.scheduleTime = schedMatch[2];
-                        saveLocalData(true);
-                        renderAllTables();
-                        updateDashboard();
-                        showToast(`📅 Agendado en Calendario IA: ${formatDisplayISODate(schedMatch[1])} ${schedMatch[2]} hs`);
-                    }
-                }
                 if (cleanReply) {
                     this.chats[cid].push({ role: 'model', text: cleanReply, ts: Date.now() });
                     this.saveChats();
@@ -4269,7 +4515,7 @@ ${officialPricesText}`;
             }).join('');
             sel.innerHTML = `<option value="sandbox_test_user">🧪 Simulador Prueba CRM (Hans)</option>` +
                 testerOpts +
-                getAllListsCombined().map(c => `<option value="${c.id}">${c.name || 'Sin Nombre'} (${c.phone || ''})</option>`).join('');
+                getAllListsCombined().slice(0, 100).map(c => `<option value="${c.id}">${c.name || 'Sin Nombre'} (${c.phone || ''})</option>`).join('');
             if (prev) sel.value = prev;
         }
 
@@ -4498,7 +4744,7 @@ ${officialPricesText}`;
             showToast("🗑️ Base No Compra vaciada");
         };
 
-        // --- STUBS Y DIAGNOSTICO EN VIVO ---
+        // --- FICHA CLIENTE + RESUMEN EJECUTIVO DE CONCEPTOS IA ---
         window.openClientProfileModal = async (id) => {
             const f = findContactGlobal(id);
             if (!f) return;
@@ -4510,6 +4756,9 @@ ${officialPricesText}`;
             document.getElementById('profile-status').value = f.contact.status || 'Pendiente';
             document.getElementById('profile-obs').value = f.contact.observations || '';
             document.getElementById('client-profile-modal')?.classList.remove('hidden');
+
+            const sumBox = document.getElementById('profile-ai-summary-box');
+            if (sumBox) sumBox.textContent = clientAiSummaries[id]?.summary || 'Cargando conceptos de la charla...';
 
             const chatBox = document.getElementById('profile-chat-history');
             if (chatBox) {
@@ -4529,6 +4778,12 @@ ${officialPricesText}`;
                         ? `<div class="flex justify-start"><div class="max-w-[82%] px-3 py-1.5 rounded-2xl bg-white border text-xs">${m.text}</div></div>`
                         : `<div class="flex justify-end"><div class="max-w-[82%] px-3 py-1.5 rounded-2xl ${m.manualAdvisor ? 'bg-zinc-900' : 'bg-emerald-600'} text-white text-xs">${m.manualAdvisor ? '<b>[Gonzalo]:</b> ' : ''}${m.text}</div></div>`).join('');
                 chatBox.scrollTop = chatBox.scrollHeight;
+
+                if (arr.length > 0 && (!clientAiSummaries[id] || (clientAiSummaries[id].msgCount || 0) < arr.length)) {
+                    generateClientAiSummary(id, arr);
+                } else if (arr.length === 0 && sumBox) {
+                    sumBox.textContent = 'Sin conversación registrada aún con este cliente.';
+                }
             }
         };
         window.closeClientProfileModal = () => document.getElementById('client-profile-modal')?.classList.add('hidden');
@@ -4536,7 +4791,37 @@ ${officialPricesText}`;
         window.toggleClientAiPauseFromProfile = async () => { const id = document.getElementById('profile-contact-id')?.value; if (id) await toggleContactAiPause(id); };
         window.saveClientProfileChanges = async () => { const id = document.getElementById('profile-contact-id')?.value; const f = findContactGlobal(id); if (f) { f.contact.name = document.getElementById('profile-name').value; f.contact.phone = document.getElementById('profile-phone').value; f.contact.interestModel = document.getElementById('profile-model').value; f.contact.status = document.getElementById('profile-status').value; f.contact.observations = document.getElementById('profile-obs').value; saveLocalData(true); renderAllTables(); updateDashboard(); await SOFIA_AI.syncBrainToFirebase(); } closeClientProfileModal(); };
         window.openProfileWhatsAppChat = () => { const ph = document.getElementById('profile-phone')?.value || ''; openWhatsAppSingleTab(formatPhoneAR(ph).replace(/\D/g, '')); };
-        window.generateClientAiSummary = async () => {};
+
+        window.generateClientAiSummary = async function(forcedId = null, forcedMsgs = null) {
+            const id = forcedId || document.getElementById('profile-contact-id')?.value;
+            const sumBox = document.getElementById('profile-ai-summary-box');
+            const btn = document.getElementById('btn-gen-profile-summary');
+            const msgs = forcedMsgs || SOFIA_AI.chats[id] || [];
+            if (!id || msgs.length === 0) return;
+
+            if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+            if (sumBox) sumBox.textContent = '⏳ Extrayendo conceptos generales de la conversación...';
+
+            const transcript = msgs.map(m => `${m.role === 'user' ? 'Cliente' : 'Sofía'}: ${m.text}`).join('\n');
+            const prompt = `Resumí en 4 viñetas ultra breves y claras (sin asteriscos Markdown) los conceptos generales de esta conversación comercial:\n• Vehículo / Versión de interés\n• Modalidad buscada (Plan 70/30, 100%, Convencional, Contado)\n• Capital o usado mencionado\n• Dudas principales y próximo paso\n\nCONVERSACIÓN:\n${transcript}`;
+
+            const out = await SOFIA_AI.callAnyProvider([{ role: 'user', text: prompt }], 'Sos analista comercial de Toyota Ginza.');
+            if (out.text) {
+                const cleanSum = out.text.replace(/\*/g, '').trim();
+                clientAiSummaries[id] = { contactId: id, summary: cleanSum, msgCount: msgs.length, updatedAt: Date.now() };
+                localStorage.setItem('crm_client_ai_summaries', JSON.stringify(clientAiSummaries));
+                if (sumBox) sumBox.textContent = cleanSum;
+                const safeKey = String(id).replace(/[.#$\[\]\/]/g, '_');
+                fetch(`${FIREBASE_DB_URL}/ai_summaries/${encodeURIComponent(syncRoom)}/${encodeURIComponent(safeKey)}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(clientAiSummaries[id])
+                }).catch(() => {});
+                renderClientesTable();
+            }
+            if (btn) { btn.disabled = false; btn.textContent = '🔄 Actualizar Resumen'; }
+        };
+
         window.logManualAdvisorMessage = async () => {
             const id = document.getElementById('profile-contact-id')?.value;
             const inp = document.getElementById('profile-advisor-msg-input');
@@ -4625,6 +4910,7 @@ ${officialPricesText}`;
                 const el = document.getElementById(`tpl-input-${k}`);
                 if (el) waTemplates[k] = el.value.trim();
             });
+            noCompraAutopilot.template = waTemplates.crm;
             saveLocalData(true);
             closeWaTemplatesModal();
             showToast("💬 Mensajes predeterminados guardados y sincronizados en la nube");
@@ -4694,70 +4980,16 @@ ${officialPricesText}`;
             const countBadge = document.getElementById('wa-ai-memory-count');
             if (!listBox) return;
             try {
-                const res = await fetch(`${FIREBASE_DB_URL}/ai_unanswered_memory/${encodeURIComponent(syncRoom)}.json`);
+                const res = await fetch(`${FIREBASE_DB_URL}/ai_learned_qa/${encodeURIComponent(syncRoom)}.json`);
                 const raw = res.ok ? await res.json() : null;
-                const items = raw && typeof raw === 'object'
-                    ? Object.values(raw).filter(x => x && x.question && !x.resolved).sort((a, b) => (b.lastAskedAt || 0) - (a.lastAskedAt || 0))
-                    : [];
+                const items = raw && typeof raw === 'object' ? Object.values(raw).filter(x => x && x.question) : [];
                 if (countBadge) countBadge.textContent = items.length;
                 if (items.length === 0) {
-                    listBox.innerHTML = `<div class="text-[11px] text-emerald-800 bg-white p-2 rounded-lg border border-emerald-200">✅ Sin consultas pendientes sin token. Todo fue respondido al instante.</div>`;
+                    listBox.innerHTML = `<div class="text-[11px] text-emerald-800 bg-white p-2 rounded-lg border border-emerald-200">✅ Sofía memoriza aquí automáticamente las consultas frecuentes para responder en 0-Tokens.</div>`;
                     return;
                 }
-                listBox.innerHTML = items.map(it => {
-                    const safeId = String(it.id || '').replace(/'/g, "\\'");
-                    const safeQ = String(it.question || '').replace(/"/g, '&quot;');
-                    return `<div class="p-2 rounded-xl bg-white border border-amber-300 space-y-1.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="font-bold text-slate-900">❓ "${it.question}"</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold shrink-0">${it.count || 1}x • ${it.argTime || ''}</span>
-                        </div>
-                        <div class="flex gap-1.5">
-                            <input type="text" id="mem-ans-${safeId}" placeholder="Escribí la respuesta oficial para que Sofía la aprenda..." class="flex-1 px-2 py-1 text-[11px] border border-slate-300 rounded-lg outline-none">
-                            <button onclick="teachSofiaMemorizedQuestion('${safeId}', &quot;${safeQ}&quot;)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold shrink-0">💾 Enseñar</button>
-                        </div>
-                    </div>`;
-                }).join('');
+                listBox.innerHTML = items.slice(0, 15).map(it => `<div class="p-2 rounded-xl bg-white border border-indigo-200 text-[11px]"><b>❓ ${it.question}</b><div class="text-emerald-800 mt-0.5">💡 ${it.answer}</div></div>`).join('');
             } catch (e) {}
-        };
-        window.teachSofiaMemorizedQuestion = async function(memId, questionText) {
-            const ansInput = document.getElementById(`mem-ans-${memId}`);
-            const ans = String(ansInput?.value || '').trim();
-            if (!ans) {
-                showToast("⚠️ Escribí primero la respuesta oficial para memorizar");
-                return;
-            }
-            const normalized = String(questionText || '')
-                .toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "")
-                .replace(/[^\p{L}\p{N}\s+]/gu, " ")
-                .replace(/\s+/g, " ")
-                .trim();
-            try {
-                await Promise.all([
-                    fetch(`${FIREBASE_DB_URL}/ai_learned_qa/${encodeURIComponent(syncRoom)}/${encodeURIComponent(memId)}.json`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            id: memId,
-                            question: questionText,
-                            normalized,
-                            answer: ans.replace(/\*/g, ''),
-                            learnedAt: Date.now()
-                        })
-                    }),
-                    fetch(`${FIREBASE_DB_URL}/ai_unanswered_memory/${encodeURIComponent(syncRoom)}/${encodeURIComponent(memId)}.json`, {
-                        method: 'PATCH',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ resolved: true, learnedAt: Date.now() })
-                    })
-                ]);
-                showToast("🧠 ¡Aprendido! Sofía responderá esta consulta en 0-Tokens");
-                loadUnansweredMemoryList();
-            } catch (e) {
-                showToast("❌ Error al guardar aprendizaje: " + e.message);
-            }
         };
         window.dismissAllInfoAutoAlerts = () => {};
         window.dismissAllCommercialAlerts = () => {};
@@ -4777,6 +5009,7 @@ ${officialPricesText}`;
 
         function renderAllTables() {
             updateContactosSubCounts();
+            renderNoCompraDedicatedTab();
             renderAllContactSections();
             renderClientesTable();
             renderBotonera();
