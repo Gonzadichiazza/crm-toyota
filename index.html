@@ -88,6 +88,9 @@
                         <span id="cloud-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                         <span id="cloud-text">Conectando...</span>
                     </span>
+                    <button onclick="quickToggleSandboxMode()" id="nav-sandbox-pill" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-400 text-zinc-950 border border-amber-200 transition-colors flex items-center gap-1 shrink-0" title="Clic para alternar Modo Prueba / En Vivo 24/7">
+                        <span id="nav-sandbox-label">🧪 MODO PRUEBA</span>
+                    </button>
                     <button onclick="openWaAiAssistantModal()" id="nav-wa-ai-btn" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-400/50 transition-colors flex items-center gap-1.5 shadow-sm shrink-0">
                         <span id="nav-wa-ai-dot" class="w-2 h-2 rounded-full bg-white animate-ping"></span>
                         <span id="nav-wa-ai-label">🤖 Sofi 3.0 ON</span>
@@ -219,8 +222,8 @@
         <div id="wa-tracker-banner" class="bg-white border border-slate-200 rounded-2xl px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span class="font-bold text-slate-900">Motor Multi-IA Sofi 3.0 (0-Tokens + Gemini + Groq 14.400/día):</span>
-                <span class="text-slate-600" id="wa-tracker-summary">Piloto Automático Lun–Vie (40/día en 4 tandas) + Captura automática Meta Ads.</span>
+                <span class="font-bold text-slate-900">Motor Multi-IA Sofi 3.0 (0-Tokens + Gemini + Groq Whisper Audios):</span>
+                <span class="text-slate-600" id="wa-tracker-summary">Piloto Automático Lun–Vie (40/día) + 2° Toque 48h + Recordatorio 2h antes + Resumen 20:00 hs.</span>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
                 <button onclick="switchTab('nocompra')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-zinc-950 hover:bg-amber-600 font-extrabold transition-colors">🔄 Recupero No Compra</button>
@@ -241,7 +244,7 @@
                         Gestión Comercial & Asesoramiento IA <span class="text-[#EB0A1E]">Toyota Plan</span>
                     </h1>
                     <p class="text-xs sm:text-sm text-zinc-300 mt-2 leading-relaxed">
-                        Sofía 3.0 atiende WhatsApp 24/7, clasifica automáticamente la base <b>No Compra</b> con envíos aleatorios Lun–Vie (10:00, 12:00, 15:00 y 19:00 hs), captura leads entrantes de <b>Meta Ads / Instagram</b> y genera una ficha ejecutiva de cada charla.
+                        Sofía 3.0 atiende WhatsApp 24/7, escucha notas de voz con Groq Whisper, recupera la base <b>No Compra</b> en piloto automático Lun–Vie, captura leads de <b>Meta Ads</b> y te alerta al instante por WhatsApp cuando deriva un cliente caliente.
                     </p>
                     <div class="flex flex-wrap gap-2.5 mt-4">
                         <button onclick="switchTab('nocompra')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-zinc-950 text-xs sm:text-sm font-extrabold shadow-md transition-all">🔄 Recupero No Compra (40/día)</button>
@@ -280,6 +283,15 @@
                         </div>
                     </div>
                     <div id="source-metrics-grid" class="space-y-3"></div>
+                </div>
+
+                <!-- REGLA #4: TABLERO DE CONVERSIÓN POR ORIGEN -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">📊 Conversión Real por Origen</h2>
+                        <p class="text-xs text-slate-500">Rendimiento comparativo entre Meta Ads, Recupero No Compra, Gestión y Salesforce</p>
+                    </div>
+                    <div id="channel-conversion-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
                 </div>
             </div>
 
@@ -320,7 +332,7 @@
                         <span id="nc-autopilot-status-badge" class="px-2.5 py-0.5 rounded-full bg-zinc-700 text-zinc-200 text-[10px] font-extrabold">PAUSADO (MODO PRUEBA)</span>
                     </div>
                     <h2 class="text-lg sm:text-2xl font-extrabold mt-1.5">🔄 Recupero Automático No Compra • Lunes a Viernes (40/día)</h2>
-                    <p class="text-xs text-zinc-300 mt-1">Toma <b>10 contactos al azar</b> de "Sin Contactar" a las <b>10:00, 12:00, 15:00 y 19:00 hs</b> (Lunes a Viernes), filtra nombres irreales (como empresas o "Soy Canalla") y clasifica cada respuesta en su bandeja.</p>
+                    <p class="text-xs text-zinc-300 mt-1">Toma <b>10 contactos al azar</b> de "Sin Contactar" a las <b>10:00, 12:00, 15:00 y 19:00 hs</b> (Lunes a Viernes), realiza un <b>2° toque suave a las 48h</b> si no responden, filtra nombres irreales y clasifica cada charla.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 shrink-0">
                     <label class="inline-flex items-center gap-2 cursor-pointer px-4 py-2.5 rounded-2xl bg-white/10 border border-white/20 text-xs font-extrabold">
@@ -561,8 +573,8 @@
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
                 <div>
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Cartera de Clientes en Seguimiento</h2>
-                    <p class="text-xs text-slate-500">Todos los contactos que mostraron interés (incluyendo Meta Ads) salen de prospección y se gestionan aquí con su Ficha Ejecutiva IA.</p>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Cartera de Clientes en Seguimiento (Ordenada por Temperatura 🔥)</h2>
+                    <p class="text-xs text-slate-500">Todos los contactos que mostraron interés (incluyendo Meta Ads) se gestionan aquí con su semáforo de temperatura, usado a tasar y su <b>Ficha Ejecutiva IA</b>.</p>
                 </div>
                 <div class="flex items-center gap-2">
                     <button onclick="openWaTemplatesModal('clientes')" class="bg-slate-100 text-slate-800 px-3 py-2 rounded-xl text-xs font-semibold">💬 Mensaje WA Clientes</button>
@@ -593,9 +605,9 @@
 
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-8">
             <div class="p-4 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
-                <input type="text" id="search-clientes" oninput="renderClientesTable()" placeholder="Buscar cliente, teléfono, modelo o resumen IA..." class="w-full sm:w-80 px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white outline-none">
+                <input type="text" id="search-clientes" oninput="renderClientesTable()" placeholder="Buscar cliente, teléfono, modelo, usado o resumen IA..." class="w-full sm:w-80 px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white outline-none">
             </div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[720px]"><thead><tr class="bg-white border-b border-slate-200 text-xs sm:text-sm font-semibold text-slate-600"><th class="p-3.5">Cliente & WhatsApp</th><th class="p-3.5">Canal</th><th class="p-3.5">Modelo & Resumen IA</th><th class="p-3.5">Etapa</th><th class="p-3.5">Acciones</th></tr></thead><tbody id="clientes-table-body" class="divide-y divide-slate-100 text-sm"></tbody></table></div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[720px]"><thead><tr class="bg-white border-b border-slate-200 text-xs sm:text-sm font-semibold text-slate-600"><th class="p-3.5">Cliente & Temperatura</th><th class="p-3.5">Canal</th><th class="p-3.5">Modelo & Resumen IA</th><th class="p-3.5">Etapa</th><th class="p-3.5">Acciones</th></tr></thead><tbody id="clientes-table-body" class="divide-y divide-slate-100 text-sm"></tbody></table></div>
             <div id="clientes-empty-state" class="hidden p-8 text-center text-slate-500 text-sm">No hay clientes activos en esta etapa todavía.</div>
         </div>
     </main>
@@ -1046,7 +1058,7 @@
     <div id="plan-files-modal" class="fixed inset-0 bg-slate-900/60 z-[65] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-5"><div class="flex justify-between items-center border-b pb-3 mb-4"><h3 id="plan-files-modal-title" class="font-bold">Archivos</h3><button onclick="closePlanFilesModal()">✕</button></div><div id="plan-files-modal-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div></div></div>
     <div id="share-jpg-wa-modal" class="fixed inset-0 bg-slate-900/60 z-[70] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3"><div class="flex justify-between items-center"><h3 class="font-bold">📲 Compartir JPG</h3><button onclick="closeShareJpgWaModal()">✕</button></div><p id="share-jpg-wa-filename" class="text-xs text-slate-500"></p></div></div>
     <div id="edit-modal" class="fixed inset-0 bg-slate-900/50 z-[60] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-lg p-5 space-y-3"><div class="flex justify-between items-center border-b pb-2"><h3 class="font-bold">Editar Contacto</h3><button onclick="closeEditModal()">✕</button></div><input type="hidden" id="edit-id"><div class="grid grid-cols-2 gap-3"><input type="text" id="edit-name" placeholder="Nombre" class="px-3 py-2 text-sm border rounded-xl"><input type="text" id="edit-phone" placeholder="Teléfono" class="px-3 py-2 text-sm border rounded-xl"></div><div class="grid grid-cols-2 gap-3"><input type="text" id="edit-reference" placeholder="Referencia" class="px-3 py-2 text-sm border rounded-xl"><select id="edit-model" class="px-3 py-2 text-sm border rounded-xl bg-white"><option value="">Sin modelo</option></select></div><select id="edit-status" class="w-full px-3 py-2 text-sm border rounded-xl bg-white"><option value="Pendiente">Pendiente</option><option value="Llamada Realizada">Llamada Realizada</option><option value="Mensaje Enviado (48h)">Mensaje Enviado (48h)</option><option value="Sin Respuesta 24h">Sin Respuesta 24h</option><option value="Contestó">Contestó</option><option value="Interesado">Interesado</option><option value="Interesado a Futuro">Interesado a Futuro</option><option value="Entrevista">Entrevista</option><option value="Venta">Venta</option><option value="No Compra">No Compra</option></select><textarea id="edit-obs" rows="2" placeholder="Observaciones..." class="w-full px-3 py-2 text-sm border rounded-xl"></textarea><div class="flex justify-end gap-2"><button onclick="closeEditModal()" class="px-4 py-2 text-sm">Cancelar</button><button onclick="saveEdit()" class="px-5 py-2 bg-[#EB0A1E] text-white text-sm font-bold rounded-xl">Guardar</button></div></div></div>
-    <div id="schedule-modal" class="fixed inset-0 bg-slate-900/60 z-[68] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3"><h3 class="font-bold">📅 Agendar Compromiso</h3><input type="hidden" id="sched-contact-id"><div id="sched-client-picker-box" class="hidden"><select id="sched-client-select" class="w-full px-3 py-2 text-sm border rounded-xl bg-white"></select></div><select id="sched-type-select" class="w-full px-3 py-2 text-sm border rounded-xl bg-white"><option value="Entrevista">Entrevista</option><option value="Interesado a Futuro">Interesado a Futuro</option></select><div class="grid grid-cols-2 gap-2"><input type="date" id="sched-date-input" class="px-3 py-2 text-sm border rounded-xl"><input type="time" id="sched-time-input" value="10:30" class="px-3 py-2 text-sm border rounded-xl"></div><input type="text" id="sched-note-input" placeholder="Ej: Salón Ginza" class="w-full px-3 py-2 text-sm border rounded-xl"><div class="flex justify-end gap-2"><button onclick="closeScheduleModal()" class="px-4 py-2 text-sm">Cancelar</button><button onclick="confirmScheduleCommitment()" class="px-4 py-2 bg-[#EB0A1E] text-white text-sm font-bold rounded-xl">Guardar</button></div></div></div>
+    <div id="schedule-modal" class="fixed inset-0 bg-slate-900/60 z-[68] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3"><h3 class="font-bold">📅 Agendar Compromiso</h3><input type="hidden" id="sched-contact-id"><div id="sched-client-picker-box" class="hidden"><select id="sched-client-select" class="w-full px-3 py-2 text-sm border rounded-xl bg-white"></select></div><select id="sched-type-select" class="w-full px-3 py-2 text-sm border rounded-xl bg-white"><option value="Entrevista">Entrevista</option><option value="Interesado a Futuro">Interesado a Futuro</option></select><div class="grid grid-cols-2 gap-2"><input type="date" id="sched-date-input" class="px-3 py-2 text-sm border rounded-xl"><input type="time" id="sched-time-input" value="10:30" class="px-3 py-2 text-sm border rounded-xl"></div><input type="text" id="sched-note-input" placeholder="Ej: Avellaneda 2075 / Carballo 632" class="w-full px-3 py-2 text-sm border rounded-xl"><div class="flex justify-end gap-2"><button onclick="closeScheduleModal()" class="px-4 py-2 text-sm">Cancelar</button><button onclick="confirmScheduleCommitment()" class="px-4 py-2 bg-[#EB0A1E] text-white text-sm font-bold rounded-xl">Guardar</button></div></div></div>
     <div id="wa-templates-modal" class="fixed inset-0 bg-slate-900/60 z-[66] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-2xl p-5 space-y-3 max-h-[85vh] overflow-y-auto"><div class="flex justify-between items-center"><h3 class="font-bold">Mensajes Predeterminados (Con Filtro Inteligente de Nombre)</h3><button onclick="closeWaTemplatesModal()">✕</button></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"><div><label class="font-bold">No Compra</label><textarea id="tpl-input-crm" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Gestión</label><textarea id="tpl-input-gestion" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Redes</label><textarea id="tpl-input-redes" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Salesforce</label><textarea id="tpl-input-salesforce" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Convencional</label><textarea id="tpl-input-convencional" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Cancelados</label><textarea id="tpl-input-cancelados" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Rescindidos</label><textarea id="tpl-input-rescindidos" rows="2" class="w-full p-2 border rounded-xl"></textarea></div><div><label class="font-bold">Clientes</label><textarea id="tpl-input-clientes" rows="2" class="w-full p-2 border rounded-xl"></textarea></div></div><div class="flex justify-end gap-2"><button onclick="closeWaTemplatesModal()" class="px-4 py-2 text-sm">Cancelar</button><button onclick="saveWaTemplates()" class="px-4 py-2 bg-[#EB0A1E] text-white text-sm font-bold rounded-xl">Guardar</button></div></div></div>
     <div id="backup-modal" class="fixed inset-0 bg-slate-900/50 z-[65] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3"><div class="flex justify-between items-center"><h3 class="font-bold">Sala Firebase, Respaldo & Móvil</h3><button onclick="closeBackupModal()">✕</button></div><div class="flex gap-2"><input type="text" id="sync-room-input" class="flex-1 px-3 py-2 text-sm border rounded-xl"><button onclick="changeSyncRoom()" class="px-3 py-2 bg-[#EB0A1E] text-white rounded-xl text-xs font-bold">Aplicar</button></div><button onclick="exportBackupFile()" class="w-full py-2 bg-slate-100 rounded-xl text-xs font-bold">Descargar Copia JSON</button><button onclick="closeBackupModal(); openWaBridgeModal();" class="w-full py-2 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold">📲 Vinculación MacroDroid (Auto-WA Móvil)</button></div></div>
     <div id="wa-bridge-modal" class="fixed inset-0 bg-slate-900/60 z-[66] hidden flex items-center justify-center p-4"><div class="bg-white rounded-2xl w-full max-w-xl p-5 space-y-3"><div class="flex justify-between items-center"><h3 class="font-bold">📲 Vinculación MacroDroid</h3><button onclick="closeWaBridgeModal()">✕</button></div><div class="flex gap-2"><input type="text" id="wa-webhook-url" readonly class="flex-1 px-3 py-2 text-xs font-mono bg-slate-100 border rounded-xl"><button onclick="copyWaWebhookUrl()" class="px-3 py-2 bg-[#EB0A1E] text-white rounded-xl text-xs font-bold">Copiar URL</button></div><div id="wa-incoming-logs" class="max-h-36 overflow-y-auto border rounded-xl divide-y text-xs"></div></div></div>
@@ -1121,7 +1133,7 @@
         </div>
     </div>
 
-    <!-- MODAL FICHA INDIVIDUAL DEL CLIENTE (CON RESUMEN EJECUTIVO IA DE CONCEPTOS) -->
+    <!-- MODAL FICHA INDIVIDUAL DEL CLIENTE (CON RESUMEN EJECUTIVO IA, USADO & ENVÍO WA) -->
     <div id="client-profile-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[71] hidden flex items-center justify-center p-3 sm:p-4">
         <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden border border-slate-200">
             <div class="px-5 py-4 bg-[#0A0A0C] text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
@@ -1148,6 +1160,15 @@
                         <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Etapa</label><select id="profile-status" class="w-full px-2.5 py-2 text-xs font-bold border rounded-xl bg-white"><option value="Pendiente">Pendiente</option><option value="Mensaje Enviado (48h)">Mensaje Enviado (48h)</option><option value="Sin Respuesta 24h">Sin Respuesta 24h</option><option value="Contestó">Contestó</option><option value="Interesado">Interesado</option><option value="Interesado a Futuro">Interesado a Futuro</option><option value="Entrevista">Entrevista</option><option value="Venta">Venta</option><option value="No Compra">No Compra</option></select></div>
                     </div>
                     <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Observaciones</label><textarea id="profile-obs" rows="2" class="w-full px-3 py-2 text-xs border rounded-xl"></textarea></div>
+                    <!-- REGLA #12: DATOS ESTRUCTURADOS DEL USADO A TASAR -->
+                    <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2">
+                        <div class="text-[10px] font-extrabold uppercase text-amber-900">🚗 Usado en Parte de Pago (Extracción IA / Tasación)</div>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <input type="text" id="profile-used-model" placeholder="Modelo" class="px-2 py-1 text-xs border rounded-lg bg-white">
+                            <input type="text" id="profile-used-year" placeholder="Año" class="px-2 py-1 text-xs border rounded-lg bg-white">
+                            <input type="text" id="profile-used-km" placeholder="Km" class="px-2 py-1 text-xs border rounded-lg bg-white">
+                        </div>
+                    </div>
                     <div class="flex gap-2">
                         <button onclick="saveClientProfileChanges()" class="flex-1 py-2.5 rounded-xl bg-[#EB0A1E] text-white text-xs font-bold">💾 Guardar Ficha</button>
                         <button onclick="openProfileWhatsAppChat()" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">🟢 WA</button>
@@ -1164,11 +1185,12 @@
                     </div>
 
                     <div class="bg-white rounded-2xl border border-slate-200 flex-1 flex flex-col overflow-hidden min-h-[240px]">
-                        <div class="p-3 bg-slate-100 border-b text-xs font-extrabold text-slate-800">💬 Historial & Entrenamiento Directo con Tu Estilo</div>
+                        <div class="p-3 bg-slate-100 border-b text-xs font-extrabold text-slate-800">💬 Historial, Envío Directo WA & Entrenamiento</div>
                         <div id="profile-chat-history" class="flex-1 p-3.5 space-y-2 overflow-y-auto bg-[#efeae2]/60 max-h-[200px]"></div>
-                        <div class="p-3 bg-white border-t flex gap-2">
-                            <input type="text" id="profile-advisor-msg-input" onkeydown="if(event.key==='Enter') logManualAdvisorMessage()" placeholder="Escribí cómo responderías vos para que Sofía aprenda tu estilo..." class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none">
-                            <button onclick="logManualAdvisorMessage()" class="px-3.5 py-2 rounded-xl bg-[#0A0A0C] text-white text-xs font-bold">🧠 Enseñar</button>
+                        <div class="p-3 bg-white border-t flex gap-1.5">
+                            <input type="text" id="profile-advisor-msg-input" onkeydown="if(event.key==='Enter') sendDirectAdvisorMessage()" placeholder="Escribí para enviar directo por WhatsApp o entrenar a Sofía..." class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none">
+                            <button onclick="sendDirectAdvisorMessage()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shrink-0" title="Envía directo al WhatsApp del cliente">📤 Enviar WA</button>
+                            <button onclick="logManualAdvisorMessage()" class="px-3 py-2 rounded-xl bg-[#0A0A0C] text-white text-xs font-bold shrink-0">🧠 Enseñar</button>
                         </div>
                     </div>
                 </div>
@@ -1187,7 +1209,7 @@
                             <h3 class="text-base sm:text-lg font-extrabold">Sofi 3.0 — Asesora Virtual WhatsApp</h3>
                             <span id="wa-ai-cloud-brain-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-500/20 text-sky-200 border border-sky-400/30">☁️ Modo Prueba (Sandbox) + 24/7</span>
                         </div>
-                        <p class="text-xs text-zinc-300">Respuestas instantáneas sin cuota + Google Gemini + respaldo gratuito Groq (14.400/día) • Meta Ads Auto-Lead.</p>
+                        <p class="text-xs text-zinc-300">Respuestas instantáneas sin cuota + Google Gemini + Groq (Whisper Audios + 14.400/día) • Meta Ads Auto-Lead.</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -1202,7 +1224,7 @@
             <div class="flex-1 overflow-y-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 bg-slate-50/70">
                 <div class="lg:col-span-5 space-y-4">
                     <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5">
-                        <div class="text-xs font-extrabold uppercase text-slate-800">🔑 Pool de API Keys Gratuitas (Gemini + Groq 14.400/día)</div>
+                        <div class="text-xs font-extrabold uppercase text-slate-800">🔑 Pool de API Keys Gratuitas (Gemini + Groq Whisper)</div>
                         <div class="flex gap-1.5">
                             <input type="password" id="wa-ai-gemini-key" onchange="saveWaAiConfig()" placeholder="Gemini Principal (AIzaSy...)" class="flex-1 px-2.5 py-1.5 text-xs font-mono border border-sky-300 rounded-lg bg-white outline-none">
                             <button onclick="testSingleApiKey('gemini')" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold shrink-0">🧪 Probar</button>
@@ -1213,7 +1235,7 @@
                         </div>
                         <div class="pt-1 border-t border-slate-100 space-y-1">
                             <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-extrabold uppercase text-amber-800">⚡ Respaldo Groq (14.400/día sin tarjeta)</span>
+                                <span class="text-[10px] font-extrabold uppercase text-amber-800">⚡ Groq (Respaldo IA + Escucha Audios Whisper)</span>
                                 <a href="https://console.groq.com/keys" target="_blank" class="text-[10px] font-bold text-sky-700 underline">Obtener Key gratis →</a>
                             </div>
                             <div class="flex gap-1.5">
@@ -1255,6 +1277,10 @@
                         <div class="grid grid-cols-2 gap-2">
                             <input type="text" id="wa-ai-advisor-name" value="Sofía" onchange="saveWaAiConfig()" class="px-2.5 py-1.5 text-xs border rounded-lg">
                             <input type="text" id="wa-ai-branch" value="Ginza Toyota" onchange="saveWaAiConfig()" class="px-2.5 py-1.5 text-xs border rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">📲 WhatsApp de Gonzalo (Alertas Leads Calientes & Resumen 20:00 hs)</label>
+                            <input type="text" id="wa-ai-gonzalo-phone" onchange="saveWaAiConfig()" placeholder="Ej: +549341..." class="w-full px-2.5 py-1.5 text-xs font-bold border border-emerald-300 rounded-lg bg-emerald-50/40">
                         </div>
                     </div>
 
@@ -2037,7 +2063,7 @@
         };
 
         // ============================================================================
-        // ENVÍO MASIVO IA + TESTER REAL + OUTCOMES & LEADS META ADS AUTOMÁTICOS
+        // ENVÍO MASIVO IA + TESTER REAL + OUTCOMES, SEÑALES & LEADS META ADS
         // ============================================================================
         let massCampaignQueue = [];
         let massCampaignTimer = null;
@@ -2280,9 +2306,10 @@
 
         async function pullCampaignOutcomesFromFirebase() {
             try {
-                const [outRes, sumRes, metaLeadsRes] = await Promise.all([
+                const [outRes, sumRes, sigRes, metaLeadsRes] = await Promise.all([
                     fetch(`${FIREBASE_DB_URL}/ai_outcomes/${encodeURIComponent(syncRoom)}.json`),
                     fetch(`${FIREBASE_DB_URL}/ai_summaries/${encodeURIComponent(syncRoom)}.json`),
+                    fetch(`${FIREBASE_DB_URL}/ai_signals/${encodeURIComponent(syncRoom)}.json`),
                     fetch(`${FIREBASE_DB_URL}/ai_meta_leads/${encodeURIComponent(syncRoom)}.json`)
                 ]);
 
@@ -2299,6 +2326,23 @@
                     localStorage.setItem('crm_client_ai_summaries', JSON.stringify(clientAiSummaries));
                 }
 
+                if (sigRes && sigRes.ok) {
+                    const sigs = (await sigRes.json()) || {};
+                    for (const [k, s] of Object.entries(sigs)) {
+                        if (!s) continue;
+                        const cleanPhone = formatPhoneAR(s.phone || '');
+                        const f = findContactGlobal(s.contactId) || findContactGlobal(k) ||
+                            (cleanPhone ? (() => {
+                                const all = getAllListsCombined().find(x => formatPhoneAR(x.phone) === cleanPhone);
+                                return all ? { contact: all } : null;
+                            })() : null);
+                        if (f) {
+                            if (s.temperature && f.contact.temperature !== s.temperature) { f.contact.temperature = s.temperature; changed = true; }
+                            if (s.usedCar && JSON.stringify(f.contact.usedCar || {}) !== JSON.stringify(s.usedCar)) { f.contact.usedCar = s.usedCar; changed = true; }
+                        }
+                    }
+                }
+
                 if (metaLeadsRes && metaLeadsRes.ok) {
                     const metaLeads = (await metaLeadsRes.json()) || {};
                     for (const [key, lead] of Object.entries(metaLeads)) {
@@ -2312,6 +2356,7 @@
                                 phone: cleanPhone,
                                 method: 'Meta Ads / Redes Sociales',
                                 interestModel: lead.interestModel || '',
+                                temperature: 'caliente',
                                 status: 'Interesado',
                                 observations: `Ingreso automático desde publicidad Meta: "${lead.firstMessage || ''}"`
                             });
@@ -3096,6 +3141,26 @@
                 return `<button onclick="openContactosSection('${src.sub}')" class="w-full p-3 rounded-xl bg-slate-50/70 hover:bg-slate-100 border border-slate-200/80 transition-all text-left"><div class="flex items-center justify-between text-xs font-bold text-slate-800 mb-1.5"><span>${src.label}</span><span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-900 tabular-nums">${src.count} pendientes</span></div><div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden"><div class="${src.bar} h-1.5 rounded-full" style="width: ${pct}%"></div></div></button>`;
             }).join('');
 
+            const convGrid = document.getElementById('channel-conversion-grid');
+            if (convGrid) {
+                const groups = [
+                    { label: 'Meta Ads / Redes', arr: redesContacts },
+                    { label: 'Recupero No Compra', arr: crmContacts },
+                    { label: 'Gestión Personal', arr: gestionContacts },
+                    { label: 'Salesforce Leads', arr: salesforceContacts }
+                ];
+                convGrid.innerHTML = groups.map(g => {
+                    const tot = g.arr.length;
+                    const ints = g.arr.filter(x => ['Interesado', 'Interesado a Futuro', 'Entrevista', 'Venta'].includes(x.status)).length;
+                    const vtas = g.arr.filter(x => x.status === 'Venta').length;
+                    const pct = tot > 0 ? Math.round((ints / tot) * 100) : 0;
+                    return `<div class="p-3 rounded-xl bg-slate-50 border flex items-center justify-between">
+                        <div><div class="font-extrabold text-slate-900">${g.label}</div><div class="text-[11px] text-slate-500">${tot} base · ${ints} interesados · ${vtas} ventas</div></div>
+                        <span class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-900 font-extrabold tabular-nums">${pct}%</span>
+                    </div>`;
+                }).join('');
+            }
+
             const homeAgenda = document.getElementById('home-agenda-list');
             if (homeAgenda) {
                 const upcoming = getScheduledCommitments().filter(c => c.scheduleDate >= getTodayISODate()).slice(0, 6);
@@ -3116,6 +3181,26 @@
                         <button onclick="openClientProfileModal('${c.id}')" class="px-2 py-0.5 rounded bg-[#0A0A0C] text-white text-[10px] font-bold">Ver Ficha</button>
                     </div>`).join('');
             }
+            updateSandboxNavIndicator();
+        };
+
+        window.updateSandboxNavIndicator = function() {
+            const btn = document.getElementById('nav-sandbox-pill');
+            const lbl = document.getElementById('nav-sandbox-label');
+            if (!btn || !lbl) return;
+            const isSb = Boolean(SOFIA_AI.config.sandboxEnabled);
+            lbl.textContent = isSb ? '🧪 MODO PRUEBA' : '🟢 EN VIVO 24/7';
+            btn.className = isSb
+                ? 'px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-400 text-zinc-950 border border-amber-200 transition-colors flex items-center gap-1 shrink-0'
+                : 'px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-zinc-950 border border-emerald-300 transition-colors flex items-center gap-1 shrink-0';
+        };
+
+        window.quickToggleSandboxMode = async function() {
+            SOFIA_AI.config.sandboxEnabled = !SOFIA_AI.config.sandboxEnabled;
+            SOFIA_AI.saveConfig();
+            updateSandboxNavIndicator();
+            await SOFIA_AI.syncBrainToFirebase();
+            showToast(SOFIA_AI.config.sandboxEnabled ? '🧪 Modo Prueba (Sandbox) ACTIVADO' : '🟢 Modo EN VIVO 24/7 ACTIVADO para todos los clientes');
         };
 
         function getStatusBadgeClass(status) {
@@ -3179,7 +3264,8 @@
             const matchesSearch = (c) => {
                 if (!searchQ) return true;
                 const sumTxt = clientAiSummaries[c.id]?.summary || '';
-                const hay = `${c.name || ''} ${c.phone || ''} ${formatPhoneAR(c.phone || '')} ${c.sourceLabel || ''} ${c.interestModel || ''} ${c.status || ''} ${sumTxt}`
+                const usedTxt = c.usedCar?.model ? `${c.usedCar.model} ${c.usedCar.year || ''}` : '';
+                const hay = `${c.name || ''} ${c.phone || ''} ${formatPhoneAR(c.phone || '')} ${c.sourceLabel || ''} ${c.interestModel || ''} ${c.status || ''} ${sumTxt} ${usedTxt}`
                     .toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
                 return hay.includes(searchQ);
             };
@@ -3206,10 +3292,19 @@
                 emptyEl?.classList.remove('hidden');
             } else {
                 emptyEl?.classList.add('hidden');
-                tb.innerHTML = filteredAct.map(c => {
+                const tempOrder = { caliente: 0, tibio: 1, frio: 2 };
+                const sortedAct = [...filteredAct].sort((a, b) => (tempOrder[a.temperature || 'tibio'] ?? 1) - (tempOrder[b.temperature || 'tibio'] ?? 1));
+                tb.innerHTML = sortedAct.map(c => {
                     const sumSnippet = clientAiSummaries[c.id]?.summary || '';
+                    const temp = c.temperature || (c.status === 'Entrevista' ? 'caliente' : 'tibio');
+                    const tempBadge = temp === 'caliente'
+                        ? '<span class="px-1.5 py-0.5 rounded bg-red-100 text-[#EB0A1E] text-[10px] font-extrabold">🔥 Caliente</span>'
+                        : (temp === 'tibio'
+                            ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">🟡 Tibio</span>'
+                            : '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 text-[10px] font-bold">🔵 Frío</span>');
+                    const usedBadge = c.usedCar?.model ? `<span class="px-1.5 py-0.5 rounded bg-zinc-900 text-white text-[10px] font-bold">🚗 ${c.usedCar.model} ${c.usedCar.year || ''}</span>` : '';
                     return `<tr>
-                        <td class="p-3.5 font-bold"><button onclick="openClientProfileModal('${c.id}')" class="text-left hover:text-[#EB0A1E] underline decoration-slate-300">${c.name || 'Sin Nombre'}</button><div class="text-[11px] font-normal text-emerald-700">${formatPhoneAR(c.phone) || c.phone || ''}</div></td>
+                        <td class="p-3.5 font-bold"><div class="flex flex-wrap items-center gap-1.5"><button onclick="openClientProfileModal('${c.id}')" class="text-left hover:text-[#EB0A1E] underline decoration-slate-300">${c.name || 'Sin Nombre'}</button>${tempBadge}</div><div class="text-[11px] font-normal text-emerald-700 mt-0.5">${formatPhoneAR(c.phone) || c.phone || ''} ${usedBadge}</div></td>
                         <td class="p-3.5 text-xs">${c.sourceLabel}</td>
                         <td class="p-3.5 text-xs max-w-xs">
                             <div class="font-bold text-emerald-700">${c.interestModel || '-'}</div>
@@ -3667,7 +3762,7 @@
         };
 
         // ============================================================================
-        // LECTURA DE PDFs DE PLANES
+        // LECTURA COMPLETA DE PDFs DE PLANES + GRÁFICO EVOLUCIÓN
         // ============================================================================
         const PLAN_IDB_NAME = 'CrmGinzaToyotaPlanesDB', PLAN_IDB_STORE = 'planFiles';
         function openPlansIndexedDB() {
@@ -4055,6 +4150,7 @@
                 waVerifyToken: 'ginza_toyota_sofia_2026',
                 sandboxEnabled: true,
                 sandboxPhone: '',
+                gonzaloAlertPhone: '',
                 sandboxTesters: [],
                 ...JSON.parse(localStorage.getItem('crm_wa_ai_config') || '{}')
             },
@@ -4259,6 +4355,7 @@
                                 cloudWorkerPrimary: true,
                                 sandboxEnabled: Boolean(this.config.sandboxEnabled),
                                 sandboxPhone: formatPhoneAR(normalizedTesters[0] || this.config.sandboxPhone || ''),
+                                gonzaloAlertPhone: formatPhoneAR(this.config.gonzaloAlertPhone || normalizedTesters[0] || this.config.sandboxPhone || ''),
                                 sandboxTesters: normalizedTesters,
                                 advisorName: this.config.advisorName || 'Sofía',
                                 branchName: this.config.branchName || 'Ginza Toyota',
@@ -4420,7 +4517,7 @@ ${officialPricesText}`;
                     if (r.ok) {
                         await saveWaAiConfig();
                         box.className = 'p-2 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
-                        box.textContent = `✅ Groq OK (200) con modelo activo "${chosenModel}" — 14.400 mensajes/día guardados en la nube.`;
+                        box.textContent = `✅ Groq OK (200) con modelo activo "${chosenModel}" — 14.400 mensajes/día + Whisper Audios activos.`;
                     } else {
                         const err = await r.json().catch(() => ({}));
                         box.className = 'p-2 rounded-lg text-[11px] font-bold bg-red-50 text-red-700 border border-red-200';
@@ -4570,6 +4667,8 @@ ${officialPricesText}`;
             if (groqEl) groqEl.value = SOFIA_AI.config.groqApiKey || '';
             document.getElementById('wa-ai-advisor-name').value = SOFIA_AI.config.advisorName || 'Sofía';
             document.getElementById('wa-ai-branch').value = SOFIA_AI.config.branchName || 'Ginza Toyota';
+            const gzEl = document.getElementById('wa-ai-gonzalo-phone');
+            if (gzEl) gzEl.value = SOFIA_AI.config.gonzaloAlertPhone || SOFIA_AI.config.sandboxPhone || '';
             document.getElementById('wa-ai-worker-url').value = SOFIA_AI.config.workerUrl || 'https://sofia-ginza.gonzalodichiazza2.workers.dev';
             document.getElementById('wa-ai-cloud-worker-primary').checked = Boolean(SOFIA_AI.config.cloudWorkerPrimary);
             const sbEnabledEl = document.getElementById('wa-ai-sandbox-enabled');
@@ -4615,6 +4714,7 @@ ${officialPricesText}`;
             SOFIA_AI.config.groqApiKey = String(document.getElementById('wa-ai-groq-key')?.value || '').trim();
             SOFIA_AI.config.advisorName = String(document.getElementById('wa-ai-advisor-name')?.value || 'Sofía').trim();
             SOFIA_AI.config.branchName = String(document.getElementById('wa-ai-branch')?.value || 'Ginza Toyota').trim();
+            SOFIA_AI.config.gonzaloAlertPhone = formatPhoneAR(document.getElementById('wa-ai-gonzalo-phone')?.value || '');
             SOFIA_AI.config.workerUrl = String(document.getElementById('wa-ai-worker-url')?.value || '').trim();
             SOFIA_AI.config.cloudWorkerPrimary = Boolean(document.getElementById('wa-ai-cloud-worker-primary')?.checked);
             SOFIA_AI.config.evolutionApiUrl = String(document.getElementById('wa-ai-evo-url')?.value || '').trim();
@@ -4623,8 +4723,9 @@ ${officialPricesText}`;
             SOFIA_AI.config.metaWaToken = String(document.getElementById('wa-ai-meta-token')?.value || '').trim();
             SOFIA_AI.config.sandboxEnabled = Boolean(document.getElementById('wa-ai-sandbox-enabled')?.checked);
             SOFIA_AI.saveConfig();
+            updateSandboxNavIndicator();
             await SOFIA_AI.syncBrainToFirebase();
-            showToast("🤖 Cerebro Sofi 3.0 (Gemini + Groq) sincronizado");
+            showToast("🤖 Cerebro Sofi 3.0 (Gemini + Groq Whisper) sincronizado");
         };
         function getSelectedWaAiContact() {
             const id = document.getElementById('wa-ai-contact-select')?.value || 'sandbox_test_user';
@@ -4744,7 +4845,7 @@ ${officialPricesText}`;
             showToast("🗑️ Base No Compra vaciada");
         };
 
-        // --- FICHA CLIENTE + RESUMEN EJECUTIVO DE CONCEPTOS IA ---
+        // --- FICHA CLIENTE + RESUMEN EJECUTIVO DE CONCEPTOS IA + ENVÍO DIRECTO WA ---
         window.openClientProfileModal = async (id) => {
             const f = findContactGlobal(id);
             if (!f) return;
@@ -4755,6 +4856,9 @@ ${officialPricesText}`;
             document.getElementById('profile-model').value = f.contact.interestModel || '';
             document.getElementById('profile-status').value = f.contact.status || 'Pendiente';
             document.getElementById('profile-obs').value = f.contact.observations || '';
+            document.getElementById('profile-used-model').value = f.contact.usedCar?.model || '';
+            document.getElementById('profile-used-year').value = f.contact.usedCar?.year || '';
+            document.getElementById('profile-used-km').value = f.contact.usedCar?.km || '';
             document.getElementById('client-profile-modal')?.classList.remove('hidden');
 
             const sumBox = document.getElementById('profile-ai-summary-box');
@@ -4789,7 +4893,26 @@ ${officialPricesText}`;
         window.closeClientProfileModal = () => document.getElementById('client-profile-modal')?.classList.add('hidden');
         window.toggleContactAiPause = async (id) => { const f = findContactGlobal(id); if (f) { f.contact.aiPaused = !f.contact.aiPaused; saveLocalData(true); renderAllTables(); await SOFIA_AI.syncBrainToFirebase(); } };
         window.toggleClientAiPauseFromProfile = async () => { const id = document.getElementById('profile-contact-id')?.value; if (id) await toggleContactAiPause(id); };
-        window.saveClientProfileChanges = async () => { const id = document.getElementById('profile-contact-id')?.value; const f = findContactGlobal(id); if (f) { f.contact.name = document.getElementById('profile-name').value; f.contact.phone = document.getElementById('profile-phone').value; f.contact.interestModel = document.getElementById('profile-model').value; f.contact.status = document.getElementById('profile-status').value; f.contact.observations = document.getElementById('profile-obs').value; saveLocalData(true); renderAllTables(); updateDashboard(); await SOFIA_AI.syncBrainToFirebase(); } closeClientProfileModal(); };
+        window.saveClientProfileChanges = async () => {
+            const id = document.getElementById('profile-contact-id')?.value;
+            const f = findContactGlobal(id);
+            if (f) {
+                f.contact.name = document.getElementById('profile-name').value;
+                f.contact.phone = document.getElementById('profile-phone').value;
+                f.contact.interestModel = document.getElementById('profile-model').value;
+                f.contact.status = document.getElementById('profile-status').value;
+                f.contact.observations = document.getElementById('profile-obs').value;
+                const uMod = document.getElementById('profile-used-model')?.value.trim();
+                const uYr = document.getElementById('profile-used-year')?.value.trim();
+                const uKm = document.getElementById('profile-used-km')?.value.trim();
+                if (uMod || uYr || uKm) f.contact.usedCar = { model: uMod, year: uYr, km: uKm };
+                saveLocalData(true);
+                renderAllTables();
+                updateDashboard();
+                await SOFIA_AI.syncBrainToFirebase();
+            }
+            closeClientProfileModal();
+        };
         window.openProfileWhatsAppChat = () => { const ph = document.getElementById('profile-phone')?.value || ''; openWhatsAppSingleTab(formatPhoneAR(ph).replace(/\D/g, '')); };
 
         window.generateClientAiSummary = async function(forcedId = null, forcedMsgs = null) {
@@ -4820,6 +4943,25 @@ ${officialPricesText}`;
                 renderClientesTable();
             }
             if (btn) { btn.disabled = false; btn.textContent = '🔄 Actualizar Resumen'; }
+        };
+
+        window.sendDirectAdvisorMessage = async () => {
+            const id = document.getElementById('profile-contact-id')?.value;
+            const inp = document.getElementById('profile-advisor-msg-input');
+            const text = String(inp?.value || '').trim();
+            if (!id || !text) return;
+            const f = findContactGlobal(id);
+            const phone = formatPhoneAR(f?.contact?.phone || '');
+            const workerBase = (SOFIA_AI.config.workerUrl || '').replace(/\/$/, '');
+            if (workerBase && phone) {
+                await fetch(`${workerBase}/outgoing-campaign?room=${encodeURIComponent(syncRoom)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone, text, channel: 'manual_gonzalo', contactId: id, name: f?.contact?.name || '' })
+                }).catch(() => {});
+            }
+            await logManualAdvisorMessage();
+            showToast("📤 Mensaje enviado directo al WhatsApp del cliente");
         };
 
         window.logManualAdvisorMessage = async () => {
