@@ -4657,6 +4657,40 @@ ${officialPricesText}`;
                     return { reply: 'Listo, charla reiniciada desde cero. Cuando quieras mandame un Hola y arrancamos una prueba nueva.', source: 'tester_reset_0tokens' };
                 }
 
+                // CORRECCIÓN EN VIVO ENTRE PARÉNTESIS "(...)"
+                if (/^\([\s\S]{3,500}\)$/.test(cleanMsg)) {
+                    const correctionNote = cleanMsg.slice(1, -1).trim();
+                    const prevHistory = this.chats[cid] || [];
+                    const prevUserMsg = [...prevHistory].reverse().find(m => m.role === 'user')?.text || '';
+                    const prevSofiaMsg = [...prevHistory].reverse().find(m => m.role === 'model')?.text || '';
+                    const systemPrompt = this.getSystemPrompt(this.buildOfficialPricesText());
+                    const fixPrompt = `Cliente preguntó: "${prevUserMsg}". Vos respondiste: "${prevSofiaMsg}". Corrección del entrenador: "${correctionNote}". Respondé directo al cliente con el mensaje ya corregido (2 a 4 renglones, sin asteriscos, sin mencionar la corrección) para continuar la charla.`;
+                    const out = await this.callAnyProvider([{ role: 'user', text: fixPrompt }], systemPrompt);
+                    const fixedReply = String(out.text || correctionNote).replace(/\*/g, '').replace(/^[\s"'«“]+|[\s"'»”]+$/g, '').trim();
+
+                    if (prevHistory.length > 0 && prevHistory[prevHistory.length - 1].role === 'model') {
+                        prevHistory[prevHistory.length - 1] = { role: 'model', text: fixedReply, ts: Date.now() };
+                    } else {
+                        prevHistory.push({ role: 'model', text: fixedReply, ts: Date.now() });
+                    }
+                    this.chats[cid] = prevHistory;
+                    this.saveChats();
+
+                    const learnId = `wa_teach_${Date.now()}`;
+                    const normQ = prevUserMsg.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}\s+]/gu, ' ').replace(/\s+/g, ' ').trim();
+                    if (normQ.length >= 4) {
+                        fetch(`${FIREBASE_DB_URL}/ai_learned_qa/${encodeURIComponent(syncRoom)}/${learnId}.json`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ id: learnId, question: prevUserMsg, keywords: normQ.split(' ').filter(w => w.length >= 4).slice(0, 6).join(', '), normalized: normQ, answer: fixedReply, correctionNote, learnedAt: Date.now() })
+                        }).catch(() => {});
+                    }
+                    const prevDir = localStorage.getItem('crm_sofia_custom_directives') || '';
+                    localStorage.setItem('crm_sofia_custom_directives', `${prevDir ? prevDir + '\n' : ''}- Corrección: ${correctionNote}`);
+                    this.syncBrainToFirebase();
+                    return { reply: fixedReply, source: 'correccion_aprendida' };
+                }
+
                 if (!Array.isArray(this.chats[cid])) this.chats[cid] = [];
                 this.chats[cid].push({ role: 'user', text: cleanMsg, ts: Date.now() });
 
